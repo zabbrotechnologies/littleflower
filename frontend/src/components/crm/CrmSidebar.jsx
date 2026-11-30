@@ -57,12 +57,12 @@ export default function CrmSidebar({
       >
       <div>
         {/* Brand Header */}
-        <div className="h-16 px-4 flex items-center justify-between border-b border-[#E8EDF3]">
-          <div className="flex items-center gap-3 overflow-hidden">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-[#E8EDF3]">
+          <div className="flex items-center gap-2.5 overflow-hidden">
             <img
               src={logoImg}
               alt="Little Flowers Academy"
-              className="h-8 w-auto object-contain shrink-0"
+              className="h-7 w-auto max-h-7 object-contain shrink-0"
             />
             {!collapsed && (
               <div className="flex flex-col leading-tight min-w-0">

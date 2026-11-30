@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import Hero from './Hero';
+import logoImg from '../assets/logo.png';
 
 export default function LittleFlowerSite({ onOpenAdmin }) {
   useEffect(() => {
@@ -378,20 +379,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
         <div className="nav-container">
           {/* Brand Logo */}
           <a href="#home" className="brand-logo" aria-label="Little Flower Academy Home">
-            <div className="logo-symbol">
-              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M4 23C7.5 21.5 12 21.5 16 23.5C20 21.5 24.5 21.5 28 23V9C24.5 7.5 20 7.5 16 9.5C12 7.5 7.5 7.5 4 9V23Z" fill="#FFF9EE" stroke="#48215F" strokeWidth="1.8" strokeLinejoin="round" />
-                <path d="M16 9.5V23.5" stroke="#48215F" strokeWidth="1.8" strokeLinecap="round" />
-                <circle cx="16" cy="7" r="2.2" fill="#FFC94A" />
-                <path d="M16 4.8C16 4.8 14.5 3 13 4C11.5 5 13.5 6.5 14.2 6.8" stroke="#F47778" strokeWidth="1.4" strokeLinecap="round" />
-                <path d="M16 4.8C16 4.8 17.5 3 19 4C20.5 5 18.5 6.5 17.8 6.8" stroke="#F47778" strokeWidth="1.4" strokeLinecap="round" />
-                <path d="M16 9.2C16 7.5 16 7 16 7" stroke="#72A96A" strokeWidth="1.6" strokeLinecap="round" />
-              </svg>
-            </div>
-            <div className="brand-text">
-              <span className="brand-title">Little Flower</span>
-              <span className="brand-subtitle">Academy</span>
-            </div>
+            <img
+              src={logoImg}
+              alt="Little Flowers Academy"
+              className="brand-logo-img"
+            />
           </a>
 
           {/* Center Navigation Links */}
@@ -473,13 +465,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
         <div>
           <div className="drawer-header">
             <div className="brand-logo">
-              <div className="logo-symbol">
-                <svg viewBox="0 0 32 32" fill="none" width="24" height="24">
-                  <path d="M4 23C7.5 21.5 12 21.5 16 23.5C20 21.5 24.5 21.5 28 23V9C24.5 7.5 20 7.5 16 9.5C12 7.5 7.5 7.5 4 9V23Z" fill="#FFF9EE" stroke="#48215F" strokeWidth="1.8" />
-                  <circle cx="16" cy="7" r="2.2" fill="#FFC94A" />
-                </svg>
-              </div>
-              <span className="brand-title">Little Flower</span>
+              <img
+                src={logoImg}
+                alt="Little Flowers Academy"
+                className="brand-logo-img"
+              />
             </div>
             <button className="drawer-close" id="drawerClose" aria-label="Close Navigation Menu">
               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.2" fill="none">
@@ -1266,16 +1256,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
           <div className="footer-grid">
             <div className="footer-brand-col">
               <div className="brand-logo" style={{ marginBottom: '16px' }}>
-                <div className="logo-symbol">
-                  <svg viewBox="0 0 32 32" fill="none" width="26" height="26">
-                    <path d="M4 23C7.5 21.5 12 21.5 16 23.5C20 21.5 24.5 21.5 28 23V9C24.5 7.5 20 7.5 16 9.5C12 7.5 7.5 7.5 4 9V23Z" fill="#FFF9EE" stroke="#48215F" strokeWidth="1.8" />
-                    <circle cx="16" cy="7" r="2.2" fill="#FFC94A" />
-                  </svg>
-                </div>
-                <div className="brand-text">
-                  <span className="brand-title" style={{ color: '#FFFFFF' }}>Little Flower</span>
-                  <span className="brand-subtitle" style={{ color: 'var(--color-secondary)' }}>Academy</span>
-                </div>
+                <img
+                  src={logoImg}
+                  alt="Little Flowers Academy"
+                  className="brand-logo-img brand-logo-img-footer"
+                />
               </div>
 
               <p>
