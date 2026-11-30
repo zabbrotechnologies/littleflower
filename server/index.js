@@ -462,15 +462,17 @@ app.post('/api/settings', async (req, res) => {
   }
 });
 
-// Serve built Vite frontend in production (Render)
+// Serve built Vite frontend in production (if dist exists)
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distPath = path.join(__dirname, '../dist');
-app.use(express.static(distPath));
-
-app.get('/{*splat}', (req, res) => {
-  res.sendFile(path.join(distPath, 'index.html'));
-});
+import fs from 'fs';
+if (fs.existsSync(distPath)) {
+  app.use(express.static(distPath));
+  app.get('/{*splat}', (req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+}
 
 // Start server and initialize Neon schema
 async function start() {
