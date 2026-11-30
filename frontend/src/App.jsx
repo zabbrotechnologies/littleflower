@@ -1,17 +1,10 @@
 import { useState } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import TrustHighlights from './components/TrustHighlights';
-import About from './components/About';
-import LearningPhilosophy from './components/LearningPhilosophy';
-import Programs from './components/Programs';
-import WhyChooseUs from './components/WhyChooseUs';
-import Achievements from './components/Achievements';
-import Gallery from './components/Gallery';
-import Testimonials from './components/Testimonials';
-import AdmissionCTA from './components/AdmissionCTA';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
+import './animations.css';
+import './style.css';
+import './responsive.css';
+import './index.css';
+
+import LittleFlowerSite from './components/LittleFlowerSite';
 import WhatsAppButton from './components/WhatsAppButton';
 import AdminLoginModal from './components/AdminLoginModal';
 import AdminDashboard from './components/AdminDashboard';
@@ -20,7 +13,6 @@ function App() {
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
   const [isAdminDashboardOpen, setIsAdminDashboardOpen] = useState(false);
   const [adminUser, setAdminUser] = useState(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleOpenAdminLogin = () => {
     if (adminUser) {
@@ -41,29 +33,15 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen text-[#252525] selection:bg-[#DCEBDD] selection:text-[#24543D] font-body relative overflow-x-hidden antialiased">
-      <Navbar
-        onAdminClick={handleOpenAdminLogin}
-        isOpen={mobileMenuOpen}
-        setIsOpen={setMobileMenuOpen}
-      />
-      <main>
-        <Hero
-          onAdminClick={handleOpenAdminLogin}
-          onMenuClick={() => setMobileMenuOpen(true)}
-        />
-        <TrustHighlights />
-        <About />
-        <LearningPhilosophy />
-        <Programs />
-        <WhyChooseUs />
-        <Achievements />
-        <Gallery />
-        <Testimonials />
-        <AdmissionCTA />
-        <Contact />
-      </main>
-      <Footer />
+    <div className="relative min-h-screen">
+      {/* 
+        Exact littlefloweracademy-main Website:
+        - Hero Section: littleflower-main cinematic hero
+        - All other sections: Exactly from littlefloweracademy-main (Learning Tree, Stepping Stones, Activities, Why Us, Approach, Reviews, Storybook CTA, Footer)
+      */}
+      <LittleFlowerSite onOpenAdmin={handleOpenAdminLogin} />
+
+      {/* Floating WhatsApp Action Button */}
       <WhatsAppButton />
 
       {/* Admin Login Modal */}
@@ -73,7 +51,7 @@ function App() {
         onLoginSuccess={handleLoginSuccess}
       />
 
-      {/* Admin Dashboard */}
+      {/* Admin CRM & WhatsApp Dashboard */}
       {isAdminDashboardOpen && (
         <AdminDashboard
           onClose={() => setIsAdminDashboardOpen(false)}
