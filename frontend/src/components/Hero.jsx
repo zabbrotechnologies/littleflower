@@ -22,7 +22,7 @@ export default function Hero({ onAdminClick, onMenuClick }) {
       <section
         id="home"
         ref={heroRef}
-        className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden bg-[#1E293B]"
+        className="relative min-h-[960px] sm:min-h-[900px] lg:min-h-screen w-full flex flex-col justify-end overflow-hidden bg-[#1E293B]"
       >
         {/* ── Parallax Background Image Container ── */}
         <motion.div
@@ -32,15 +32,15 @@ export default function Hero({ onAdminClick, onMenuClick }) {
           <img
             src={heroBg}
             alt="Little Flowers Academy - Joyful, World-Class Early Learning"
-            className="w-full h-full object-cover object-[68%_38%] sm:object-[center_35%] lg:object-[center_32%]"
+            className="w-full h-full object-cover object-[52%_10%] sm:object-[center_28%] lg:object-[center_32%]"
           />
 
           {/* ── Cinematic Ambient Gradients for Crisp Readability ── */}
           {/* Top vignette */}
-          <div className="absolute inset-x-0 top-0 h-28 lg:h-36 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
+          <div className="absolute inset-x-0 top-0 h-24 sm:h-28 lg:h-36 bg-gradient-to-b from-black/60 via-black/20 to-transparent" />
 
           {/* Bottom deep gradient for headline and buttons */}
-          <div className="absolute inset-x-0 bottom-0 h-[62%] sm:h-[65%] lg:h-[68%] bg-gradient-to-t from-[#0F172A]/95 via-black/60 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-[65%] sm:h-[65%] lg:h-[68%] bg-gradient-to-t from-[#0F172A]/95 via-black/60 to-transparent" />
 
           {/* Subtle overall dark film on desktop */}
           <div className="absolute inset-0 bg-black/5 lg:bg-black/15" />
@@ -49,7 +49,7 @@ export default function Hero({ onAdminClick, onMenuClick }) {
         {/* ── Main Hero Content Overlay (Bottom-aligned with subtle parallax) ── */}
         <motion.div
           style={{ y: contentY, opacity: contentOpacity }}
-          className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pb-10 sm:pb-16 lg:pb-36 will-change-transform"
+          className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pt-[240px] sm:pt-[180px] lg:pt-0 pb-10 sm:pb-16 lg:pb-36 will-change-transform"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
             {/* ── LEFT SIDE: Main Headline, Subtitle & Dual Buttons (8 cols) ── */}
