@@ -13,9 +13,9 @@ export default function Hero({ onAdminClick, onMenuClick }) {
     offset: ['start start', 'end start'],
   });
 
-  // Parallax Y-axis shifts (0% to 28%) and subtle scale zoom (1.02 to 1.14)
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '28%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.14]);
+  // Subtle Parallax Y-axis shifts (0% to 24%) and scale zoom
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '24%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.02, 1.12]);
 
   // Main content smooth fade-out and translation on deep scroll
   const contentY = useTransform(scrollYProgress, [0, 1], ['0%', '15%']);
@@ -39,28 +39,28 @@ export default function Hero({ onAdminClick, onMenuClick }) {
           <img
             src={heroBgFull}
             alt="Little Flowers Academy - Nurturing Creative Minds"
-            className="w-full h-full object-cover object-[68%_15%] lg:object-center"
+            className="w-full h-full object-cover object-[50%_0%] sm:object-[68%_18%] lg:object-center"
           />
         </picture>
 
         {/* Top Vignette Layer: Keeps navbar ultra-crisp & readable */}
-        <div className="absolute inset-x-0 top-0 h-28 lg:h-44 bg-gradient-to-b from-black/75 via-black/30 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 top-0 h-24 sm:h-32 lg:h-44 bg-gradient-to-b from-black/75 via-black/30 to-transparent pointer-events-none" />
 
         {/* Bottom Deep Gradient Layer: Maximizes text contrast for headline, body & CTAs */}
-        <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-[#0F172A]/95 via-black/60 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-[65%] sm:h-[62%] lg:h-[65%] bg-gradient-to-t from-[#0F172A]/98 via-[#0F172A]/80 to-transparent pointer-events-none" />
 
         {/* Subtle Dark Ambient Film Overlay */}
-        <div className="absolute inset-0 bg-black/20 pointer-events-none" />
+        <div className="absolute inset-0 bg-black/15 pointer-events-none" />
       </motion.div>
 
       {/* =========================================================================
           3. GLASSMORPHIC NAVIGATION BAR (TOP)
           ========================================================================= */}
-      <header className="relative z-30 w-full px-4 sm:px-8 lg:px-12 pt-4 sm:pt-6">
-        <div className="max-w-[1400px] mx-auto flex items-center justify-between px-4 sm:px-6 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-lg">
+      <header className="relative z-30 w-full px-3 sm:px-8 lg:px-12 pt-3 sm:pt-6">
+        <div className="max-w-[1400px] mx-auto flex items-center justify-between px-3 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-lg">
           {/* Left: Brand Logo & Title */}
-          <a href="#home" className="flex items-center gap-3 group" aria-label="Little Flowers Academy">
-            <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-md p-1.5 transition-transform duration-200 group-hover:scale-105">
+          <a href="#home" className="flex items-center gap-2.5 group" aria-label="Little Flowers Academy">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white flex items-center justify-center shadow-md p-1 transition-transform duration-200 group-hover:scale-105">
               <svg viewBox="0 0 32 32" fill="none" className="w-full h-full">
                 <path
                   d="M4 23C7.5 21.5 12 21.5 16 23.5C20 21.5 24.5 21.5 28 23V9C24.5 7.5 20 7.5 16 9.5C12 7.5 7.5 7.5 4 9V23Z"
@@ -77,10 +77,10 @@ export default function Hero({ onAdminClick, onMenuClick }) {
               </svg>
             </div>
             <div className="flex flex-col text-left">
-              <span className="font-headline font-bold text-white text-base sm:text-lg leading-tight tracking-tight">
+              <span className="font-headline font-bold text-white text-sm sm:text-lg leading-tight tracking-tight">
                 Little Flowers
               </span>
-              <span className="font-headline font-bold text-[#F59E0B] text-[10px] sm:text-xs tracking-widest uppercase">
+              <span className="font-headline font-bold text-[#F59E0B] text-[9px] sm:text-xs tracking-widest uppercase">
                 ACADEMY
               </span>
             </div>
@@ -109,69 +109,70 @@ export default function Hero({ onAdminClick, onMenuClick }) {
           </nav>
 
           {/* Right: Admin Login & Mobile Trigger */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onAdminClick}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/30 backdrop-blur-md shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/30 backdrop-blur-md shadow-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
               title="Open Admin CRM and WhatsApp System"
             >
-              <ShieldCheck className="w-4 h-4 text-[#F59E0B]" />
-              <span>Admin Login</span>
+              <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F59E0B]" />
+              <span className="hidden xs:inline">Admin Login</span>
+              <span className="xs:hidden">Admin</span>
             </button>
 
             {/* Mobile Hamburger Drawer Trigger */}
             <button
               type="button"
               onClick={onMenuClick}
-              className="xl:hidden w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition-transform active:scale-95 cursor-pointer"
+              className="xl:hidden w-8 h-8 sm:w-10 sm:h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 flex items-center justify-center text-white transition-transform active:scale-95 cursor-pointer"
               aria-label="Open Mobile Menu"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
       </header>
 
       {/* Flexible Spacer for True Middle Viewport Distribution */}
-      <div className="flex-1 min-h-[40px] sm:min-h-[80px]" />
+      <div className="flex-1 min-h-[20px] sm:min-h-[60px]" />
 
       {/* =========================================================================
           4. MAIN HERO CONTENT ALIGNMENT & TYPOGRAPHY (BOTTOM-ALIGNED OVERLAY)
           ========================================================================= */}
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-20 w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 pb-12 sm:pb-16 lg:pb-24 pt-10 will-change-transform"
+        className="relative z-20 w-full max-w-[1400px] mx-auto px-4 sm:px-10 lg:px-16 pb-8 sm:pb-16 lg:pb-24 pt-4 sm:pt-10 will-change-transform"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-end">
           
           {/* ── LEFT SIDE (8 Columns): Main Copy & CTAs ── */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-8 max-w-2xl text-left"
           >
             {/* Primary Headline: Two-Tone Colorful Fredoka Styling */}
-            <h1 className="font-headline text-4xl sm:text-5xl md:text-6xl lg:text-[4.2rem] font-bold leading-[1.12] tracking-tight drop-shadow-md">
+            <h1 className="font-headline text-[1.95rem] leading-[1.12] sm:text-5xl md:text-6xl lg:text-[4.2rem] font-bold tracking-tight drop-shadow-md">
               <span className="text-[#A855F7]">Elevate your child&apos;s future </span>
               <span className="text-[#FF7E47]">with world-class </span>
               <span className="text-[#FBBF24]">creative education.</span>
             </h1>
 
             {/* Subtitle */}
-            <p className="mt-5 text-sm sm:text-base md:text-lg text-white/90 leading-relaxed max-w-xl font-normal drop-shadow">
+            <p className="mt-3 sm:mt-5 text-[13px] sm:text-base md:text-lg text-white/90 leading-relaxed max-w-xl font-normal drop-shadow">
               Join Little Flowers Academy to discover child-centered Montessori learning,
               abacus arithmetic, and personalized academic tutoring from compassionate educators.
               Build a foundation that demands confidence.
             </p>
 
             {/* Dual Action CTA Buttons */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
+            <div className="mt-4 sm:mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
               {/* Button 1: Primary Explore */}
               <a
                 href="#programs"
-                className="group inline-flex items-center gap-2 bg-[#E91E63] hover:bg-[#D81B60] text-white font-bold text-sm sm:text-base px-6 sm:px-7 py-3 sm:py-3.5 rounded-2xl shadow-xl shadow-[#E91E63]/40 border border-white/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                className="group inline-flex items-center gap-2 bg-[#E91E63] hover:bg-[#D81B60] text-white font-bold text-xs sm:text-base px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-2xl shadow-xl shadow-[#E91E63]/40 border border-white/20 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
               >
                 <span>Explore Programs</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -180,7 +181,7 @@ export default function Hero({ onAdminClick, onMenuClick }) {
               {/* Button 2: Secondary Enquire */}
               <a
                 href="#contact"
-                className="inline-flex items-center bg-white/90 hover:bg-white text-[#1E293B] font-bold text-sm sm:text-base px-6 sm:px-7 py-3 sm:py-3.5 rounded-2xl shadow-xl shadow-black/20 border border-white/70 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center bg-white/90 hover:bg-white text-[#1E293B] font-bold text-xs sm:text-base px-5 sm:px-7 py-2.5 sm:py-3.5 rounded-2xl shadow-xl shadow-black/20 border border-white/70 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
               >
                 <span>Enquire for Admission</span>
               </a>
@@ -189,15 +190,15 @@ export default function Hero({ onAdminClick, onMenuClick }) {
 
           {/* ── RIGHT SIDE (4 Columns): Glassmorphic Feature Callout Card ── */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 flex flex-col justify-end text-left"
           >
-            <div className="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-5 shadow-lg">
-              <div className="flex items-center gap-2 mb-2">
+            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-4 sm:p-5 shadow-lg">
+              <div className="flex items-center gap-2 mb-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] animate-pulse" />
-                <h2 className="font-headline text-lg sm:text-xl font-bold text-white tracking-tight drop-shadow-sm">
+                <h2 className="font-headline text-base sm:text-xl font-bold text-white tracking-tight drop-shadow-sm">
                   Global Platform
                 </h2>
               </div>
