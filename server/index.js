@@ -462,17 +462,15 @@ app.post('/api/settings', async (req, res) => {
   }
 });
 
-// Serve built Vite frontend in production (if dist exists)
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const distPath = path.join(__dirname, '../dist');
-import fs from 'fs';
-if (fs.existsSync(distPath)) {
-  app.use(express.static(distPath));
-  app.get('/{*splat}', (req, res) => {
-    res.sendFile(path.join(distPath, 'index.html'));
+// ── ROOT & STATUS ROUTE ──
+app.get('/', (req, res) => {
+  res.json({
+    name: 'Little Flower Academy API & WhatsApp Engine',
+    status: 'online',
+    health: '/api/health',
+    whatsapp: getWhatsAppStatus().status,
   });
-}
+});
 
 // Start server and initialize Neon schema
 async function start() {

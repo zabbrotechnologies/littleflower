@@ -1,0 +1,13 @@
+# Environments
+.env
+.env.local
+.env.*.local
+
+# Dependency directories
+node_modules/
+
+# Logs & WhatsApp session cache (keys stored in Neon DB)
+logs
+*.log
+npm-debug.log*
+wa_auth/

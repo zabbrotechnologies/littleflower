@@ -2,9 +2,10 @@ services:
   - type: web
     name: little-flowers-backend
     runtime: node
+    rootDir: server
     plan: free
     buildCommand: npm install
-    startCommand: npm run server
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
       - key: NODE_ENV
