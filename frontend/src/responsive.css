@@ -123,6 +123,14 @@
     display: none;
   }
 
+  .nav-actions .btn-secondary {
+    display: none !important;
+  }
+
+  .nav-actions .open-enroll-modal {
+    display: none !important;
+  }
+
   .mobile-toggle {
     display: flex;
   }
