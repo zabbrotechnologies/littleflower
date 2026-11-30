@@ -144,6 +144,11 @@ async function startSocket({ waitForQr = false } = {}) {
       browser: ['Little Flowers Academy', 'Chrome', '120.0.0'],
       printQRInTerminal: false,
       connectTimeoutMs: 25000,
+      syncFullHistory: false, // CRITICAL FOR LOW RAM: Do not sync gigabytes of past chat history!
+      shouldSyncHistoryMessage: () => false, // Save memory on incoming history
+      markOnlineOnConnect: false, // Save heartbeat overhead
+      generateHighQualityLinkPreview: false,
+      getMessage: async () => undefined,
     });
 
     sock.ev.on('creds.update', saveCreds);
