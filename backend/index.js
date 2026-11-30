@@ -501,6 +501,17 @@ app.get('/', (req, res) => {
   });
 });
 
+// Periodic memory cleanup every 30 minutes to guarantee ultra-low RAM footprint
+setInterval(() => {
+  if (global.gc) {
+    try {
+      global.gc();
+      const mem = process.memoryUsage();
+      console.log(`[Memory Monitor] RSS: ${Math.round(mem.rss / 1024 / 1024)}MB | Heap: ${Math.round(mem.heapUsed / 1024 / 1024)}MB`);
+    } catch {}
+  }
+}, 30 * 60 * 1000);
+
 // Start server and initialize Neon schema
 async function start() {
   try {

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node --max-old-space-size=256 index.js"
+    "start": "node --expose-gc --max-old-space-size=256 index.js"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc14",

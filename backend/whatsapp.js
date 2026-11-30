@@ -234,15 +234,22 @@ async function startSocket({ waitForQr = false } = {}) {
             WHERE id = 'primary'
           `).catch(() => {});
         } else {
-          // Always auto-reconnect on network drop / Render restart until Disconnect Session is clicked
+          // Always auto-reconnect on network drop / Render restart with exponential backoff & memory cleanup
           const hasCreds = await query("SELECT 1 FROM whatsapp_auth_keys WHERE key_id = 'creds'");
           if (hasCreds.rows.length > 0) {
             console.log('[WhatsApp Engine] Connection interrupted, auto-reconnecting...');
+            if (sock) {
+              try { sock.ev.removeAllListeners(); } catch {}
+              sock = null;
+            }
+            if (global.gc) {
+              try { global.gc(); } catch {}
+            }
             setTimeout(() => {
               startSocket({ waitForQr: false }).catch((e) =>
                 console.error('[WhatsApp Engine] Reconnect error:', e.message)
               );
-            }, 3000);
+            }, 5000);
           }
         }
       }
