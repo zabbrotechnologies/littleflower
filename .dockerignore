@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.*
+.git
+tests
+playwright-report
+test-results
+server/wa_auth
