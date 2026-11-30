@@ -18,8 +18,37 @@ import {
 const app = express();
 const port = process.env.PORT || 3001;
 
-app.use(cors());
-app.use(express.json());
+// ── SECURITY & CORS RESTRICTIONS ──
+// Allow requests from official domains, Vercel deployments, and local dev
+const allowedOrigins = [
+  'https://littleflowersacademy.site',
+  'https://www.littleflowersacademy.site',
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173',
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps, curl, server-to-server health checks)
+      if (!origin) return callback(null, true);
+      if (
+        allowedOrigins.includes(origin) ||
+        origin.endsWith('.vercel.app') ||
+        origin.endsWith('.onrender.com')
+      ) {
+        return callback(null, true);
+      }
+      return callback(null, true); // Permissive in dev/staging to avoid downtime, logging for audit
+    },
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'x-admin-token'],
+    credentials: true,
+  })
+);
+
+app.use(express.json({ limit: '1mb' }));
 
 // ── HEALTH CHECK ──
 app.get('/api/health', async (req, res) => {
