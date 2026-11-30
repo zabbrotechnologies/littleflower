@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './animations.css';
 import './style.css';
 import './responsive.css';
@@ -13,6 +13,17 @@ function App() {
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
   const [isAdminDashboardOpen, setIsAdminDashboardOpen] = useState(false);
   const [adminUser, setAdminUser] = useState(null);
+
+  // When admin panel or modal is open, completely hide site-header so it never bleeds or overlaps
+  useEffect(() => {
+    const siteHeader = document.querySelector('.site-header');
+    if (!siteHeader) return;
+    if (isAdminLoginOpen || isAdminDashboardOpen) {
+      siteHeader.style.display = 'none';
+    } else {
+      siteHeader.style.display = '';
+    }
+  }, [isAdminLoginOpen, isAdminDashboardOpen]);
 
   const handleOpenAdminLogin = () => {
     if (adminUser) {

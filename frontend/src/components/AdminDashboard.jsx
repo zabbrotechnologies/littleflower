@@ -269,7 +269,7 @@ export default function AdminDashboard({ onClose, onLogout }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 w-screen h-screen bg-[#F8FAFC] text-[#172033] flex overflow-hidden font-body antialiased selection:bg-[#EEF2FF] selection:text-[#4F46E5]">
+    <div className="fixed inset-0 z-[9999] w-screen h-screen bg-[#F8FAFC] text-[#172033] flex overflow-hidden font-body antialiased selection:bg-[#EEF2FF] selection:text-[#4F46E5]">
       {/* ── LEFT SIDEBAR ── */}
       <CrmSidebar
         activeTab={activeTab}
