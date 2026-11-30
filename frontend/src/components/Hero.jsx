@@ -220,14 +220,14 @@ export default function Hero({ onAdminClick, onMenuClick }) {
 
             {/* Dual CTA Buttons (Matching Brand Palette) */}
             <div className="mt-8 flex flex-wrap items-center gap-3.5 sm:gap-4">
-              {/* Button 1: Primary Brand Pink / Magenta #E91E63 */}
+              {/* Button 1: Primary Brand Pink / Magenta #E91E63 with pulse glow */}
               <a
                 href="#programs"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo('#programs');
                 }}
-                className="group inline-flex items-center gap-2 bg-[#E91E63] hover:bg-[#D81B60] text-white text-sm sm:text-base font-bold px-7 py-3.5 rounded-2xl shadow-xl shadow-[#E91E63]/40 border border-white/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                className="group inline-flex items-center gap-2 bg-[#E91E63] hover:bg-[#D81B60] text-white text-sm sm:text-base font-bold px-7 py-3.5 rounded-2xl shadow-xl shadow-[#E91E63]/40 border border-white/25 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer animate-pulse-pink"
               >
                 <span>Explore Programs</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -240,23 +240,23 @@ export default function Hero({ onAdminClick, onMenuClick }) {
                   e.preventDefault();
                   scrollTo('#contact');
                 }}
-                className="inline-flex items-center bg-white/90 hover:bg-white text-[#1E293B] text-sm sm:text-base font-bold px-7 py-3.5 rounded-2xl shadow-xl shadow-black/20 border border-white/70 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
+                className="inline-flex items-center bg-white/90 hover:bg-white text-[#1E293B] text-sm sm:text-base font-bold px-7 py-3.5 rounded-2xl shadow-xl shadow-black/20 border border-white/70 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer hover:shadow-2xl"
               >
                 <span>Enquire for Admission</span>
               </a>
             </div>
           </motion.div>
 
-          {/* ── RIGHT SIDE: "Global Platform" Callout (4 cols) ── */}
+          {/* ── RIGHT SIDE: "Global Platform" Callout (4 cols with float gentle) ── */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-4 lg:text-left flex flex-col justify-end"
           >
-            <div className="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-5 shadow-lg">
+            <div className="bg-white/15 backdrop-blur-xl border border-white/30 rounded-2xl p-5 shadow-lg animate-float">
               <div className="flex items-center gap-2 mb-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] animate-ping" />
                 <h2 className="font-headline text-xl sm:text-2xl font-bold text-white tracking-tight">
                   Global Platform
                 </h2>
