@@ -20,6 +20,7 @@ export default function AdminDashboard({ onClose, onLogout }) {
   const [waStatus, setWaStatus] = useState({ status: 'disconnected', phoneNumber: null, qrCodeDataUrl: null });
   const [admissions, setAdmissions] = useState([]);
   const [dueReminders, setDueReminders] = useState([]);
+  const [autoReminderEnabled, setAutoReminderEnabled] = useState(true);
   const [analytics, setAnalytics] = useState({});
   const [loading, setLoading] = useState(false);
   const [notification, setNotification] = useState(null);
@@ -77,6 +78,19 @@ export default function AdminDashboard({ onClose, onLogout }) {
     }
   }, [apiUrl]);
 
+  // Fetch reminder settings
+  const fetchReminderSettings = useCallback(async () => {
+    try {
+      const res = await fetch(`${apiUrl}/api/reminders/settings`);
+      if (res.ok) {
+        const data = await res.json();
+        setAutoReminderEnabled(Boolean(data.autoReminderEnabled));
+      }
+    } catch {
+      // Offline fallback
+    }
+  }, [apiUrl]);
+
   // Fetch Analytics
   const fetchAnalytics = useCallback(async () => {
     try {
@@ -94,10 +108,11 @@ export default function AdminDashboard({ onClose, onLogout }) {
     fetchWhatsAppStatus();
     fetchAdmissions();
     fetchDueReminders();
+    fetchReminderSettings();
     fetchAnalytics();
     const interval = setInterval(fetchWhatsAppStatus, 15000);
     return () => clearInterval(interval);
-  }, [fetchWhatsAppStatus, fetchAdmissions, fetchDueReminders, fetchAnalytics]);
+  }, [fetchWhatsAppStatus, fetchAdmissions, fetchDueReminders, fetchReminderSettings, fetchAnalytics]);
 
   // Fast-poll WhatsApp status while QR is displayed so scan auto-connects immediately
   useEffect(() => {
@@ -112,6 +127,22 @@ export default function AdminDashboard({ onClose, onLogout }) {
     try {
       const res = await fetch(`${apiUrl}/api/whatsapp/qr`, { method: 'POST' });
       const data = await res.json();
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Failed to generate QR code.');
+      }
+      if (data.status === 'connected') {
+        setWaStatus((prev) => ({
+          ...prev,
+          status: 'connected',
+          phoneNumber: data.phoneNumber || prev.phoneNumber,
+          qrCodeDataUrl: null,
+        }));
+        showToast('WhatsApp is already connected.');
+        return;
+      }
+      if (!data.qrCodeDataUrl) {
+        throw new Error('QR code was not returned by the server.');
+      }
       setWaStatus((prev) => ({ ...prev, status: 'qr_ready', qrCodeDataUrl: data.qrCodeDataUrl }));
       showToast('QR Code generated. Scan with WhatsApp > Linked Devices.');
     } catch (err) {
@@ -196,7 +227,7 @@ export default function AdminDashboard({ onClose, onLogout }) {
     }
   };
 
-  // Send Expiry Reminder
+  // Send Expiry Reminder (Manual single)
   const handleSendReminder = async (admissionId) => {
     setLoading(true);
     try {
@@ -208,6 +239,8 @@ export default function AdminDashboard({ onClose, onLogout }) {
       const data = await res.json();
       if (res.ok && data.success) {
         showToast('Renewal reminder dispatched to parent WhatsApp successfully!');
+        fetchDueReminders();
+        fetchAdmissions();
       } else {
         showToast(data.error || 'Failed to dispatch reminder', 'error');
       }
@@ -215,6 +248,52 @@ export default function AdminDashboard({ onClose, onLogout }) {
       showToast('Error: ' + err.message, 'error');
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Send Bulk Manual Reminders
+  const handleSendBulkReminders = async (admissionIds) => {
+    setLoading(true);
+    try {
+      const res = await fetch(`${apiUrl}/api/reminders/send-bulk`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ admissionIds }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(`Sent ${data.sentCount} manual reminder(s) via WhatsApp!`);
+        fetchDueReminders();
+        fetchAdmissions();
+      } else {
+        showToast(data.error || 'Failed to send manual reminders', 'error');
+      }
+    } catch (err) {
+      showToast('Error: ' + err.message, 'error');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Toggle Automatic Expiry Reminders
+  const handleToggleAutoReminder = async (nextEnabled) => {
+    setAutoReminderEnabled(nextEnabled);
+    try {
+      const res = await fetch(`${apiUrl}/api/reminders/settings`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ autoReminderEnabled: nextEnabled }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        showToast(
+          nextEnabled
+            ? 'Automatic expiry reminders enabled (checks hourly).'
+            : 'Automatic expiry reminders paused. Manual reminders remain active.'
+        );
+      }
+    } catch (err) {
+      showToast('Could not save auto-reminder setting: ' + err.message, 'error');
     }
   };
 
@@ -358,9 +437,15 @@ export default function AdminDashboard({ onClose, onLogout }) {
 
           {activeTab === 'reminders' && (
             <ExpiryRemindersView
-              admissions={admissions}
+              admissions={dueReminders.length > 0 ? dueReminders : admissions}
               onSendReminder={handleSendReminder}
-              onRefresh={fetchDueReminders}
+              onSendBulkReminders={handleSendBulkReminders}
+              autoReminderEnabled={autoReminderEnabled}
+              onToggleAutoReminder={handleToggleAutoReminder}
+              onRefresh={() => {
+                fetchDueReminders();
+                fetchAdmissions();
+              }}
               loading={loading}
               waStatus={waStatus}
             />

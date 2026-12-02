@@ -12,6 +12,7 @@ import { generateAdmissionPdfBuffer } from './pdfInvoice.js';
 
 let sock = null;
 let lastMessageAt = 0;
+let qrGenerationPromise = null;
 
 // In-memory session tracking synced with Neon DB
 let currentSession = {
@@ -115,16 +116,32 @@ async function clearNeonAuthState() {
   }
 }
 
-async function startSocket({ waitForQr = false } = {}) {
-  if (sock) {
-    try {
-      sock.end(undefined);
-    } catch {}
-    sock = null;
+function cleanupSocket() {
+  if (!sock) return;
+  try {
+    sock.ev.removeAllListeners();
+  } catch {}
+  try {
+    sock.end(undefined);
+  } catch {}
+  sock = null;
+}
+
+async function getSafeBaileysVersion() {
+  try {
+    const { version } = await fetchLatestBaileysVersion();
+    return version;
+  } catch (err) {
+    console.warn('[WhatsApp Engine] Could not fetch latest WA version, using default:', err.message);
+    return undefined;
   }
+}
+
+async function startSocket({ waitForQr = false } = {}) {
+  cleanupSocket();
 
   const { state, saveCreds } = await useNeonAuthState();
-  const { version } = await fetchLatestBaileysVersion();
+  const version = await getSafeBaileysVersion();
 
   return new Promise((resolve, reject) => {
     let settled = false;
@@ -132,13 +149,13 @@ async function startSocket({ waitForQr = false } = {}) {
       ? setTimeout(() => {
           if (!settled) {
             settled = true;
+            cleanupSocket();
             reject(new Error('Timed out waiting for WhatsApp QR code. Please try again.'));
           }
-        }, 20000)
+        }, 30000)
       : null;
 
-    sock = makeWASocket({
-      version,
+    const socketConfig = {
       auth: state,
       logger: pino({ level: 'silent' }),
       browser: ['Little Flowers Academy', 'Chrome', '120.0.0'],
@@ -149,7 +166,12 @@ async function startSocket({ waitForQr = false } = {}) {
       markOnlineOnConnect: false, // Save heartbeat overhead
       generateHighQualityLinkPreview: false,
       getMessage: async () => undefined,
-    });
+    };
+    if (version) {
+      socketConfig.version = version;
+    }
+
+    sock = makeWASocket(socketConfig);
 
     sock.ev.on('creds.update', saveCreds);
 
@@ -234,14 +256,23 @@ async function startSocket({ waitForQr = false } = {}) {
             WHERE id = 'primary'
           `).catch(() => {});
         } else {
+          if (waitForQr && !settled) {
+            settled = true;
+            clearTimeout(timeout);
+            if (statusCode === DisconnectReason.restartRequired) {
+              startSocket({ waitForQr: true }).then(resolve, reject);
+            } else {
+              cleanupSocket();
+              reject(new Error(lastDisconnect?.error?.message || 'WhatsApp connection closed before QR was generated.'));
+            }
+            return;
+          }
+
           // Always auto-reconnect on network drop / Render restart with exponential backoff & memory cleanup
           const hasCreds = await query("SELECT 1 FROM whatsapp_auth_keys WHERE key_id = 'creds'");
           if (hasCreds.rows.length > 0) {
             console.log('[WhatsApp Engine] Connection interrupted, auto-reconnecting...');
-            if (sock) {
-              try { sock.ev.removeAllListeners(); } catch {}
-              sock = null;
-            }
+            cleanupSocket();
             if (global.gc) {
               try { global.gc(); } catch {}
             }
@@ -298,10 +329,22 @@ export async function loadWhatsAppSession() {
 
 // Generate REAL WhatsApp Web pairing QR Code
 export async function generateLinkingQR() {
-  if (currentSession.status !== 'connected') {
-    await clearNeonAuthState();
+  if (qrGenerationPromise) {
+    return qrGenerationPromise;
   }
-  return await startSocket({ waitForQr: true });
+
+  qrGenerationPromise = (async () => {
+    if (currentSession.status !== 'connected') {
+      await clearNeonAuthState();
+    }
+    return await startSocket({ waitForQr: true });
+  })();
+
+  try {
+    return await qrGenerationPromise;
+  } finally {
+    qrGenerationPromise = null;
+  }
 }
 
 // Confirm device link (returns live status; real pairing happens automatically on QR scan)

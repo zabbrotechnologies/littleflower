@@ -108,6 +108,7 @@ export async function initSchema() {
     ALTER TABLE admissions ADD COLUMN IF NOT EXISTS learning_mode VARCHAR(50) DEFAULT 'In-Person';
     ALTER TABLE admissions ADD COLUMN IF NOT EXISTS course_duration VARCHAR(50) DEFAULT '1 Month';
     ALTER TABLE admissions ADD COLUMN IF NOT EXISTS course_start_date DATE;
+    ALTER TABLE admissions ADD COLUMN IF NOT EXISTS last_reminder_sent_at TIMESTAMP WITH TIME ZONE;
 
     CREATE TABLE IF NOT EXISTS crm_settings (
       id VARCHAR(50) PRIMARY KEY DEFAULT 'primary',
@@ -119,8 +120,11 @@ export async function initSchema() {
       currency_symbol VARCHAR(10) DEFAULT '₹',
       invoice_prefix VARCHAR(20) DEFAULT 'LFA',
       whatsapp_provider VARCHAR(50) DEFAULT 'Official WhatsApp Business Cloud API',
+      auto_reminder_enabled BOOLEAN DEFAULT true,
       updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
     );
+
+    ALTER TABLE crm_settings ADD COLUMN IF NOT EXISTS auto_reminder_enabled BOOLEAN DEFAULT true;
 
     INSERT INTO crm_settings (id) VALUES ('primary') ON CONFLICT (id) DO NOTHING;
   `);

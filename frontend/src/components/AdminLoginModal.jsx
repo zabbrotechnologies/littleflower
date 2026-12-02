@@ -36,11 +36,11 @@ export default function AdminLoginModal({ isOpen, onClose, onLoginSuccess }) {
       }
     } catch {
       // Fallback local check if backend is unreachable
-      if (adminId === 'admin' && password === 'lfa@admin2026') {
+      if (cleanId.toLowerCase() === 'admin' && cleanPass === 'lfa@admin2026') {
         onLoginSuccess({ id: 'admin', role: 'Super Admin' });
         onClose();
       } else {
-        setError('Connection failed. Default: ID: admin | Pass: lfa@admin2026');
+        setError('Invalid Admin ID or Password');
       }
     } finally {
       setLoading(false);

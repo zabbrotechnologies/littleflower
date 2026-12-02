@@ -1,8 +1,24 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Hero from './Hero';
 import logoImg from '../assets/logo.png';
 
+const REVIEW_IMAGES = [
+  {
+    src: '/reviews/review-1.jpg',
+    alt: 'WhatsApp review from Subhavarun on 10-day Phonics Workshop',
+  },
+  {
+    src: '/reviews/review-2.jpg',
+    alt: 'WhatsApp reviews from Kanmani and Lf Vishnu Mam on 10-day Phonics Workshop',
+  },
+  {
+    src: '/reviews/review-3.jpg',
+    alt: 'WhatsApp review from Gregory Joshua on 10-day Phonics Training Programme',
+  },
+];
+
 export default function LittleFlowerSite({ onOpenAdmin }) {
+  const [activeReview, setActiveReview] = useState(null);
   useEffect(() => {
     // 01. Sticky Header
     const header = document.querySelector('.site-header');
@@ -1113,90 +1129,59 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             </p>
           </div>
 
-          <div className="carousel-outer-wrapper reveal-fade-up">
-            <div className="carousel-viewport">
-              <div className="carousel-track" id="testimonialTrack">
-                <div className="testimonial-slide">
-                  <div className="quote-icon-badge">“</div>
-                  <p className="testimonial-quote-text">
-                    Little Flower Academy has been a wonderful experience for our child. The teachers are caring, and the learning approach is so much fun! He wakes up every morning excited to go to school.
-                  </p>
-                  <div className="testimonial-author-row">
-                    <div className="author-info-group">
-                      <div className="author-avatar">
-                        <img src="/avatar-priya.png" alt="Priya Raman, Parent at Little Flower Academy" width="50" height="50" />
-                      </div>
-                      <div className="author-meta">
-                        <h5>Priya Raman</h5>
-                        <p>Parent of 5-year-old (Foundational Skills)</p>
-                      </div>
-                    </div>
-                    <div className="star-rating" aria-label="5 out of 5 stars">★★★★★</div>
-                  </div>
+          <div className="reviews-marquee-wrapper reveal-fade-up">
+            <div className="reviews-marquee-track">
+              {[0, 1].map((copyIdx) => (
+                <div
+                  key={copyIdx}
+                  className="reviews-marquee-group"
+                  aria-hidden={copyIdx === 1}
+                >
+                  {REVIEW_IMAGES.map((review, index) => (
+                    <button
+                      key={`${copyIdx}-${review.src}`}
+                      type="button"
+                      className="review-image-card review-marquee-card"
+                      onClick={() => setActiveReview(review)}
+                      tabIndex={copyIdx === 1 ? -1 : 0}
+                      aria-label={`View review ${index + 1} full size`}
+                    >
+                      <img
+                        src={review.src}
+                        alt={copyIdx === 0 ? review.alt : ''}
+                        loading="lazy"
+                        className="review-screenshot-img"
+                      />
+                    </button>
+                  ))}
                 </div>
-
-                <div className="testimonial-slide">
-                  <div className="quote-icon-badge">“</div>
-                  <p className="testimonial-quote-text">
-                    The balance between gentle care and stimulating exploration is unmatched. Our toddler was initially shy, but within weeks blossomed into a confident, chatty explorer. The educators treat every child like family.
-                  </p>
-                  <div className="testimonial-author-row">
-                    <div className="author-info-group">
-                      <div className="author-avatar" style={{ background: '#FFE6B8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
-                        👨‍👩‍👧
-                      </div>
-                      <div className="author-meta">
-                        <h5>David & Sarah Vance</h5>
-                        <p>Parents of 3-year-old (Early Learning)</p>
-                      </div>
-                    </div>
-                    <div className="star-rating" aria-label="5 out of 5 stars">★★★★★</div>
-                  </div>
-                </div>
-
-                <div className="testimonial-slide">
-                  <div className="quote-icon-badge">“</div>
-                  <p className="testimonial-quote-text">
-                    The STEM Discoverers and Creative Arts programs have ignited our daughter's fascination with science and astronomy. She comes home eager to share what she investigated with the telescope!
-                  </p>
-                  <div className="testimonial-author-row">
-                    <div className="author-info-group">
-                      <div className="author-avatar" style={{ background: '#E2F0D9', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem' }}>
-                        🌟
-                      </div>
-                      <div className="author-meta">
-                        <h5>Anita & Marcus</h5>
-                        <p>Parents of 8-year-old (STEM Discoverers)</p>
-                      </div>
-                    </div>
-                    <div className="star-rating" aria-label="5 out of 5 stars">★★★★★</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="carousel-controls">
-              <button className="carousel-nav-btn" id="prevTestimonial" aria-label="Previous Testimonial">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.5" fill="none">
-                  <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-              </button>
-
-              <div className="carousel-dots" id="carouselDots" role="tablist">
-                <button className="carousel-dot active" data-slide="0" role="tab" aria-selected="true" aria-label="Testimonial 1"></button>
-                <button className="carousel-dot" data-slide="1" role="tab" aria-selected="false" aria-label="Testimonial 2"></button>
-                <button className="carousel-dot" data-slide="2" role="tab" aria-selected="false" aria-label="Testimonial 3"></button>
-              </div>
-
-              <button className="carousel-nav-btn" id="nextTestimonial" aria-label="Next Testimonial">
-                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.5" fill="none">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
+              ))}
             </div>
           </div>
         </div>
       </section>
+
+      {activeReview && (
+        <div
+          className="review-lightbox-overlay"
+          onClick={() => setActiveReview(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Review screenshot preview"
+        >
+          <div className="review-lightbox-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="review-lightbox-close"
+              onClick={() => setActiveReview(null)}
+              aria-label="Close review preview"
+            >
+              ×
+            </button>
+            <img src={activeReview.src} alt={activeReview.alt} className="review-lightbox-img" />
+          </div>
+        </div>
+      )}
 
       {/* ========================================================================
            SECTION 09: STORYBOOK CTA WITH BALLOON & HILL SCHOOL

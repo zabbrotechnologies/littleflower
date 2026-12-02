@@ -232,18 +232,18 @@ app.post('/api/admissions', async (req, res) => {
   }
 });
 
-// ── 3-DAY EXPIRY REMINDERS ──
+// ── EXPIRY REMINDERS (AUTOMATIC + MANUAL) ──
 app.get('/api/reminders/due', async (req, res) => {
   try {
-    // Records expiring within 3 days or already expired
+    // Records expiring within 14 days or expired within the last 30 days
     const result = await query(`
       SELECT 
         id, receipt_no, student_name, program, parent_name, parent_phone,
-        amount, validity_start, validity_end,
+        amount, validity_start, validity_end, last_reminder_sent_at,
         (validity_end - CURRENT_DATE) as days_remaining
       FROM admissions
-      WHERE validity_end <= CURRENT_DATE + INTERVAL '3 days'
-        AND validity_end >= CURRENT_DATE - INTERVAL '7 days'
+      WHERE validity_end <= CURRENT_DATE + INTERVAL '14 days'
+        AND validity_end >= CURRENT_DATE - INTERVAL '30 days'
       ORDER BY validity_end ASC;
     `);
     res.json(result.rows);
@@ -251,6 +251,49 @@ app.get('/api/reminders/due', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+app.get('/api/reminders/settings', async (req, res) => {
+  try {
+    const result = await query(
+      `SELECT COALESCE(auto_reminder_enabled, true) AS auto_reminder_enabled FROM crm_settings WHERE id = 'primary'`
+    );
+    res.json({
+      autoReminderEnabled: result.rows[0]?.auto_reminder_enabled ?? true,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/reminders/settings', async (req, res) => {
+  try {
+    const enabled = Boolean(req.body?.autoReminderEnabled);
+    await query(
+      `UPDATE crm_settings SET auto_reminder_enabled = $1, updated_at = NOW() WHERE id = 'primary'`,
+      [enabled]
+    );
+    res.json({ success: true, autoReminderEnabled: enabled });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+async function dispatchSingleReminder(admission) {
+  const today = new Date();
+  const expiry = new Date(admission.validity_end);
+  const diffDays = Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
+
+  const reminderMessage = formatExpiryReminderMessage(admission, Math.max(0, diffDays));
+  const waDispatch = await sendWhatsAppMessage({
+    admissionId: admission.id,
+    type: 'reminder',
+    phone: admission.parent_phone,
+    message: reminderMessage,
+  });
+
+  await query('UPDATE admissions SET last_reminder_sent_at = NOW() WHERE id = $1', [admission.id]);
+  return waDispatch;
+}
 
 app.post('/api/reminders/send', async (req, res) => {
   try {
@@ -267,23 +310,55 @@ app.post('/api/reminders/send', async (req, res) => {
       return res.status(404).json({ error: 'Admission not found.' });
     }
 
-    const admission = admissionRes.rows[0];
-    const today = new Date();
-    const expiry = new Date(admission.validity_end);
-    const diffDays = Math.ceil((expiry - today) / (1000 * 60 * 60 * 24));
-
-    const reminderMessage = formatExpiryReminderMessage(admission, Math.max(0, diffDays));
-    const waDispatch = await sendWhatsAppMessage({
-      admissionId: admission.id,
-      type: 'reminder',
-      phone: admission.parent_phone,
-      message: reminderMessage,
-    });
+    const waDispatch = await dispatchSingleReminder(admissionRes.rows[0]);
 
     res.json({
       success: true,
       message: 'Reminder sent to parent WhatsApp successfully!',
       dispatch: waDispatch,
+    });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.post('/api/reminders/send-bulk', async (req, res) => {
+  try {
+    const waStatus = getWhatsAppStatus();
+    if (waStatus.status !== 'connected') {
+      return res.status(400).json({
+        error: 'WhatsApp is not linked. Cannot send reminders.',
+      });
+    }
+
+    const { admissionIds } = req.body || {};
+    let admissionsRes;
+    if (Array.isArray(admissionIds) && admissionIds.length > 0) {
+      admissionsRes = await query('SELECT * FROM admissions WHERE id = ANY($1::int[])', [admissionIds]);
+    } else {
+      admissionsRes = await query(`
+        SELECT * FROM admissions
+        WHERE validity_end <= CURRENT_DATE + INTERVAL '3 days'
+          AND validity_end >= CURRENT_DATE
+      `);
+    }
+
+    let sentCount = 0;
+    const errors = [];
+    for (const admission of admissionsRes.rows) {
+      try {
+        await dispatchSingleReminder(admission);
+        sentCount += 1;
+      } catch (err) {
+        errors.push({ id: admission.id, student: admission.student_name, error: err.message });
+      }
+    }
+
+    res.json({
+      success: true,
+      sentCount,
+      failedCount: errors.length,
+      errors,
     });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -512,6 +587,41 @@ setInterval(() => {
   }
 }, 30 * 60 * 1000);
 
+// Automatic Expiry Reminder Scheduler (runs every 60 minutes)
+async function runAutoExpiryReminders() {
+  try {
+    const waStatus = getWhatsAppStatus();
+    if (waStatus.status !== 'connected') return;
+
+    const settingsRes = await query(
+      `SELECT COALESCE(auto_reminder_enabled, true) AS auto_reminder_enabled FROM crm_settings WHERE id = 'primary'`
+    );
+    const enabled = settingsRes.rows[0]?.auto_reminder_enabled ?? true;
+    if (!enabled) return;
+
+    const dueRes = await query(`
+      SELECT * FROM admissions
+      WHERE validity_end <= CURRENT_DATE + INTERVAL '3 days'
+        AND validity_end >= CURRENT_DATE
+        AND (last_reminder_sent_at IS NULL OR last_reminder_sent_at < NOW() - INTERVAL '24 hours')
+      ORDER BY validity_end ASC
+    `);
+
+    if (dueRes.rows.length === 0) return;
+
+    console.log(`[Auto Reminders] Dispatching ${dueRes.rows.length} automatic expiry reminder(s)...`);
+    for (const admission of dueRes.rows) {
+      try {
+        await dispatchSingleReminder(admission);
+      } catch (err) {
+        console.error(`[Auto Reminders] Failed for ${admission.student_name}:`, err.message);
+      }
+    }
+  } catch (err) {
+    console.error('[Auto Reminders] Scheduler error:', err.message);
+  }
+}
+
 // Start server and initialize Neon schema
 async function start() {
   try {
@@ -521,6 +631,9 @@ async function start() {
     app.listen(port, () => {
       console.log(`🚀 [Neon Backend Server] Running on http://localhost:${port}`);
     });
+
+    setTimeout(runAutoExpiryReminders, 20 * 1000);
+    setInterval(runAutoExpiryReminders, 60 * 60 * 1000);
   } catch (err) {
     console.error('Failed to start server:', err);
     process.exit(1);
