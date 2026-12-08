@@ -129,35 +129,41 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
     // 05. The Learning Tree Interactions
     const philosophyValues = {
-      learning: {
-        badge: 'Core Pillar',
-        title: 'Joyful Learning',
+      foundation: {
+        badge: 'Pillar 01',
+        title: 'Strong Phonics Foundation',
+        icon: '🔤',
+        text: 'Building strong letter-sound knowledge and early reading skills.',
+      },
+      'step-by-step': {
+        badge: 'Pillar 02',
+        title: 'Step-by-Step Learning',
+        icon: '🪜',
+        text: 'Moving from basic sounds to fluent reading through structured lessons.',
+      },
+      confident: {
+        badge: 'Pillar 03',
+        title: 'Confident Reading',
         icon: '📖',
-        text: 'Fostering lifelong curiosity through story-led discovery, scientific inquiry and spontaneous questions. We make knowledge a joyful adventure rather than a chore.',
+        text: 'Helping children read words, sentences, and stories independently.',
       },
-      creativity: {
-        badge: 'Imagination & Arts',
-        title: 'Imagination in Bloom',
-        icon: '🎨',
-        text: 'Encouraging children to express their ideas through painting, imaginative play, experimentation and creative exploration.',
+      personalised: {
+        badge: 'Pillar 04',
+        title: 'Personalised Attention',
+        icon: '🌟',
+        text: "Supporting every child's individual learning pace and needs.",
       },
-      growth: {
-        badge: 'Personal Development',
-        title: 'Growing with Confidence',
-        icon: '🌱',
-        text: "Supporting children's independence, emotional development, resilience and confidence at every stage.",
+      educators: {
+        badge: 'Pillar 05',
+        title: 'Experienced Educators',
+        icon: '👩‍🏫',
+        text: 'Learning with trained and supportive phonics educators.',
       },
-      friendship: {
-        badge: 'Social & Empathy',
-        title: 'Growing Together',
+      support: {
+        badge: 'Pillar 06',
+        title: 'Teacher & Parent Support',
         icon: '🤝',
-        text: 'Developing empathy, teamwork, communication and meaningful friendships through shared experiences.',
-      },
-      values: {
-        badge: 'Character & Ethics',
-        title: 'Little Hearts, Strong Values',
-        icon: '❤️',
-        text: 'Building kindness, honesty, gratitude and respect through everyday learning experiences.',
+        text: 'Empowering parents and teachers with effective phonics teaching strategies.',
       },
     };
 
@@ -210,53 +216,41 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
     // 06. Programs Milestone Cards Modal
     const programDetailsData = {
-      early: {
-        title: 'Early Learning',
-        age: '2 – 4 Years',
-        tagline: 'Where curiosity sprouts through gentle guidance, tactile wonders, and warm love.',
+      'phonics-kids': {
+        title: 'Phonics Classes for Kids',
+        age: 'Ages 4–10',
+        tagline: 'Building a strong foundation in letter sounds, blending, reading, and spelling skills.',
         highlights: [
-          'Sensory & Tactile Exploration (textures, sounds, gentle rhythms)',
-          'Daily Story Circle & Expressive Language Building',
-          'Fine Motor Development through playdough and natural materials',
-          'Loving 1:4 Educator-to-Child Care Ratio',
+          'Strong letter-sound knowledge and phonemic awareness',
+          'Step-by-step blending and decoding for early readers',
+          'Fluency, spelling patterns, and confident reading',
+          'Personalised attention in small, supportive batches',
         ],
-        schedule: 'Half-Day (8:30 AM – 12:30 PM) & Full-Day (8:30 AM – 3:30 PM) Options',
+        schedule: 'Weekday & Weekend Batches Available',
       },
-      foundational: {
-        title: 'Foundational Skills',
-        age: '4 – 6 Years',
-        tagline: 'Building solid cognitive bridges through phonics, numbers, and cooperative play.',
+      'reading-mastery': {
+        title: 'Reading Mastery Program',
+        age: 'Ages 10+',
+        tagline: 'Developing strong reading fluency, spelling, vocabulary, and comprehension skills for higher grades.',
         highlights: [
-          'Multi-sensory phonics and playful reading readiness',
-          'Concrete number sense, patterns, and spatial reasoning',
-          'Collaborative project stations and social conflict resolution',
-          'Daily outdoor movement, balance, and athletic agility',
+          'Advanced phonics, multisyllabic decoding, and word attack',
+          'Reading fluency, expression, and comprehension strategies',
+          'Vocabulary expansion and confident spelling mastery',
+          'Independent reading of stories, articles, and academic texts',
         ],
-        schedule: 'Full-Day Program (8:30 AM – 3:30 PM) with Extended Care until 6:00 PM',
+        schedule: 'After-School & Weekend Mastery Sessions',
       },
-      creative: {
-        title: 'Creative Explorers',
-        age: '6 – 8 Years',
-        tagline: 'Unleashing inventive thinking through arts, drama, design, and storytelling.',
+      'phonics-workshops': {
+        title: 'Phonics Workshops for Parents and Teachers',
+        age: 'Parents & Teachers',
+        tagline: 'Practical phonics training with effective strategies, lesson ideas, and teaching practice.',
         highlights: [
-          'Visual arts studio: watercolors, clay sculpture, and printmaking',
-          'Story crafting, creative writing, and reader’s theater',
-          'Curiosity workshops: cultural geography and living sciences',
-          'Guided teamwork, presentation confidence, and critical reasoning',
+          'Structured phonics methodology and sound-to-print approach',
+          'Hands-on lesson planning, activities, and classroom games',
+          'Practical strategies to support struggling readers at home or school',
+          'Guided teaching practice and educator mentorship',
         ],
-        schedule: 'School-Age After-School & Weekend Discovery Tracks',
-      },
-      stem: {
-        title: 'STEM Discoverers',
-        age: '8+ Years',
-        tagline: 'Scientific observation, computational logic, and hands-on experimental mastery.',
-        highlights: [
-          'Young Astronomers Lab with real optical stargazing telescopes',
-          'Junior robotics, circuit construction, and logical sequencing',
-          'Eco-science botanical greenhouse and biological specimen studies',
-          'Problem-solving challenges designed to foster analytical persistence',
-        ],
-        schedule: 'After-School STEM Club & Weekend Exploration Labs',
+        schedule: 'Weekend & Customised Workshop Batches',
       },
     };
 
@@ -574,11 +568,37 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
           <div className="philosophy-layout">
             <div className="philosophy-content-col reveal-left">
               <div className="values-pills-list" role="tablist" aria-label="Little Flower Learning Principles">
-                <button className="value-pill-btn active" data-topic="learning" data-value="learning" role="tab" aria-selected="true" aria-controls="treeActiveCard">
+                <button className="value-pill-btn active" data-topic="foundation" data-value="foundation" role="tab" aria-selected="true" aria-controls="treeActiveCard">
+                  <div className="value-btn-icon" aria-hidden="true">🔤</div>
+                  <div className="value-btn-text">
+                    <h4>1. Strong Phonics Foundation</h4>
+                    <p>Building strong letter-sound knowledge and early reading skills.</p>
+                  </div>
+                  <div className="value-btn-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </div>
+                </button>
+
+                <button className="value-pill-btn" data-topic="step-by-step" data-value="step-by-step" role="tab" aria-selected="false" aria-controls="treeActiveCard">
+                  <div className="value-btn-icon" aria-hidden="true">🪜</div>
+                  <div className="value-btn-text">
+                    <h4>2. Step-by-Step Learning</h4>
+                    <p>Moving from basic sounds to fluent reading through structured lessons.</p>
+                  </div>
+                  <div className="value-btn-indicator" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </div>
+                </button>
+
+                <button className="value-pill-btn" data-topic="confident" data-value="confident" role="tab" aria-selected="false" aria-controls="treeActiveCard">
                   <div className="value-btn-icon" aria-hidden="true">📖</div>
                   <div className="value-btn-text">
-                    <h4>Learning</h4>
-                    <p>Curiosity-led questions, storytelling, and real discovery.</p>
+                    <h4>3. Confident Reading</h4>
+                    <p>Helping children read words, sentences, and stories independently.</p>
                   </div>
                   <div className="value-btn-indicator" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
@@ -587,11 +607,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
                   </div>
                 </button>
 
-                <button className="value-pill-btn" data-topic="creativity" data-value="creativity" role="tab" aria-selected="false" aria-controls="treeActiveCard">
-                  <div className="value-btn-icon" aria-hidden="true">🎨</div>
+                <button className="value-pill-btn" data-topic="personalised" data-value="personalised" role="tab" aria-selected="false" aria-controls="treeActiveCard">
+                  <div className="value-btn-icon" aria-hidden="true">🌟</div>
                   <div className="value-btn-text">
-                    <h4>Creativity</h4>
-                    <p>Expressive painting, messy play, drama, and invention.</p>
+                    <h4>4. Personalised Attention</h4>
+                    <p>Supporting every child&apos;s individual learning pace and needs.</p>
                   </div>
                   <div className="value-btn-indicator" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
@@ -600,11 +620,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
                   </div>
                 </button>
 
-                <button className="value-pill-btn" data-topic="growth" data-value="growth" role="tab" aria-selected="false" aria-controls="treeActiveCard">
-                  <div className="value-btn-icon" aria-hidden="true">🌱</div>
+                <button className="value-pill-btn" data-topic="educators" data-value="educators" role="tab" aria-selected="false" aria-controls="treeActiveCard">
+                  <div className="value-btn-icon" aria-hidden="true">👩‍🏫</div>
                   <div className="value-btn-text">
-                    <h4>Growth</h4>
-                    <p>Self-paced confidence, emotional resilience, and patience.</p>
+                    <h4>5. Experienced Educators</h4>
+                    <p>Learning with trained and supportive phonics educators.</p>
                   </div>
                   <div className="value-btn-indicator" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
@@ -613,24 +633,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
                   </div>
                 </button>
 
-                <button className="value-pill-btn" data-topic="friendship" data-value="friendship" role="tab" aria-selected="false" aria-controls="treeActiveCard">
+                <button className="value-pill-btn" data-topic="support" data-value="support" role="tab" aria-selected="false" aria-controls="treeActiveCard">
                   <div className="value-btn-icon" aria-hidden="true">🤝</div>
                   <div className="value-btn-text">
-                    <h4>Friendship</h4>
-                    <p>Empathy, teamwork, sharing, and lasting social bonds.</p>
-                  </div>
-                  <div className="value-btn-indicator" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </div>
-                </button>
-
-                <button className="value-pill-btn" data-topic="values" data-value="values" role="tab" aria-selected="false" aria-controls="treeActiveCard">
-                  <div className="value-btn-icon" aria-hidden="true">❤️</div>
-                  <div className="value-btn-text">
-                    <h4>Values</h4>
-                    <p>Kindness, honesty, gratitude, and respect for nature.</p>
+                    <h4>6. Teacher &amp; Parent Support</h4>
+                    <p>Empowering parents and teachers with effective phonics teaching strategies.</p>
                   </div>
                   <div className="value-btn-indicator" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none">
@@ -722,25 +729,25 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             <div className="section-eyebrow">
               <span>👣</span> Our Programs
             </div>
-            <h2 className="section-title">A Learning Journey for Every Child</h2>
+            <h2 className="section-title">Our Learning Programs</h2>
             <p className="section-subtitle">
-              Every little step leads to something wonderful. Represented as milestones along your child's developmental path, each program nurtures key stages of growth.
+              Explore our specialized programs for children, parents, and teachers.
             </p>
           </div>
 
           <div className="journey-path-container">
-            <div className="journey-stones-row">
+            <div className="journey-stones-row" style={{ justifyContent: 'center' }}>
               <div className="milestone-card reveal-fade-up">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-early-learning.png" alt="Milestone Stone: Early Learning (2-4 Years)" width="220" height="154" loading="lazy" />
+                  <img src="/milestone-early-learning.png" alt="Phonics Classes for Kids (Ages 4–10)" width="220" height="154" loading="lazy" />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <span className="milestone-age-tag">2 – 4 Years</span>
-                    <h3 className="milestone-title">Early Learning</h3>
-                    <p className="milestone-desc">Sensory exploration, gentle routines, language building, and motor joy.</p>
+                    <span className="milestone-age-tag">Ages 4–10</span>
+                    <h3 className="milestone-title">Phonics Classes for Kids</h3>
+                    <p className="milestone-desc">Building a strong foundation in letter sounds, blending, reading, and spelling skills.</p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="early">
+                  <button className="milestone-explore-btn" data-program="phonics-kids">
                     Explore More →
                   </button>
                 </div>
@@ -748,15 +755,15 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
               <div className="milestone-card reveal-fade-up delay-100">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-foundational-skills.png" alt="Milestone Stone: Foundational Skills (4-6 Years)" width="226" height="156" loading="lazy" />
+                  <img src="/milestone-foundational-skills.png" alt="Reading Mastery Program (Ages 10+)" width="226" height="156" loading="lazy" />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <span className="milestone-age-tag">4 – 6 Years</span>
-                    <h3 className="milestone-title">Foundational Skills</h3>
-                    <p className="milestone-desc">Early phonics, number sense, fine motor mastery, and collaborative play.</p>
+                    <span className="milestone-age-tag">Ages 10+</span>
+                    <h3 className="milestone-title">Reading Mastery Program</h3>
+                    <p className="milestone-desc">Developing strong reading fluency, spelling, vocabulary, and comprehension skills for higher grades.</p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="foundational">
+                  <button className="milestone-explore-btn" data-program="reading-mastery">
                     Explore More →
                   </button>
                 </div>
@@ -764,39 +771,17 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
               <div className="milestone-card reveal-fade-up delay-200">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-creative-explorers.png" alt="Milestone Stone: Creative Explorers (6-8 Years)" width="236" height="156" loading="lazy" />
+                  <img src="/milestone-creative-explorers.png" alt="Phonics Workshops for Parents and Teachers" width="236" height="156" loading="lazy" />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <span className="milestone-age-tag">6 – 8 Years</span>
-                    <h3 className="milestone-title">Creative Explorers</h3>
-                    <p className="milestone-desc">Project-based learning, visual arts, theater, storytelling, and problem solving.</p>
+                    <span className="milestone-age-tag">Parents &amp; Teachers</span>
+                    <h3 className="milestone-title">Phonics Workshops for Parents and Teachers</h3>
+                    <p className="milestone-desc">Practical phonics training with effective strategies, lesson ideas, and teaching practice.</p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="creative">
+                  <button className="milestone-explore-btn" data-program="phonics-workshops">
                     Explore More →
                   </button>
-                </div>
-              </div>
-
-              <div className="milestone-card reveal-fade-up delay-300">
-                <div className="milestone-stone-visual">
-                  <img src="/milestone-stem-discoverers.png" alt="Milestone Stone: STEM Discoverers (8+ Years)" width="236" height="158" loading="lazy" />
-                </div>
-                <div className="milestone-body">
-                  <div>
-                    <span className="milestone-age-tag">8+ Years</span>
-                    <h3 className="milestone-title">STEM Discoverers</h3>
-                    <p className="milestone-desc">Hands-on science experiments, robotics, logic puzzles, and astronomy.</p>
-                  </div>
-                  <button className="milestone-explore-btn" data-program="stem">
-                    Explore More →
-                  </button>
-                </div>
-              </div>
-
-              <div className="milestone-signpost-card reveal-fade-up delay-400">
-                <div className="milestone-signpost-visual">
-                  <img src="/milestone-signpost.png" alt="Wooden milestone signpost pointing to Confident Learners Ahead" width="148" height="195" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -1252,6 +1237,11 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
                 Planting Little Dreams, Growing Bright Futures. A joyful, child-centric early academy inspiring wonder, confidence, and foundational mastery.
               </p>
 
+              <div className="footer-leadership" style={{ marginTop: '14px', marginBottom: '16px', fontSize: '0.88rem', color: '#D6CCE6', lineHeight: 1.6 }}>
+                <div><strong style={{ color: '#FFFFFF' }}>Gowri Hari</strong> — Founder &amp; Academic Director</div>
+                <div><strong style={{ color: '#FFFFFF' }}>Hari Jawahar</strong> — Managing Director</div>
+              </div>
+
               <div className="footer-social-links">
                 <a href="#hero" className="social-icon-btn" aria-label="Facebook">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
@@ -1289,28 +1279,26 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             <div>
               <h4 className="footer-col-title">Our Programs</h4>
               <ul className="footer-links-list">
-                <li><a href="#programs" className="milestone-explore-btn" data-program="early">Early Learning (2–4 Yrs)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="foundational">Foundational Skills (4–6 Yrs)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="creative">Creative Explorers (6–8 Yrs)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="stem">STEM Discoverers (8+ Yrs)</a></li>
-                <li><a href="#activities">Weekend Nature Trails</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-kids">Phonics Classes for Kids (Ages 4–10)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="reading-mastery">Reading Mastery Program (Ages 10+)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-workshops">Phonics Workshops for Parents &amp; Teachers</a></li>
               </ul>
             </div>
 
             <div>
-              <h4 className="footer-col-title">Contact & Visit</h4>
+              <h4 className="footer-col-title">Contact &amp; Visit</h4>
               <ul className="footer-contact-list">
                 <li className="footer-contact-item">
                   <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                  <span>124 Meadow Blossom Way, Sunnyvale, CA 94086</span>
+                  <span>American Church Street, Pattiveeranpatti, Dindigul - 624211</span>
                 </li>
                 <li className="footer-contact-item">
                   <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                  <span>+91 94437 29517 / (555) 349-2810</span>
+                  <span>+91 94896 92431 / +91 93635 45334</span>
                 </li>
                 <li className="footer-contact-item">
                   <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" strokeWidth="2" fill="none"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                  <span>hello@littlefloweracademy.edu</span>
+                  <span>littleflowersacademy24@gmail.com</span>
                 </li>
               </ul>
 
