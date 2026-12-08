@@ -216,38 +216,50 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
     // 06. Programs Milestone Cards Modal
     const programDetailsData = {
-      'phonics-kids': {
-        title: 'Phonics Classes for Kids',
-        age: 'Ages 4–10',
-        tagline: 'Building a strong foundation in letter sounds, blending, reading, and spelling skills.',
+      'phonics-kg-2': {
+        title: 'Phonics Class',
+        age: 'KG to Grade 2',
+        tagline: 'Building a strong foundation in letter sounds, blending, reading and spelling skills.',
         highlights: [
-          'Strong letter-sound knowledge and phonemic awareness',
+          'Letter sounds, phonemic awareness, and sound-to-print mastery',
           'Step-by-step blending and decoding for early readers',
-          'Fluency, spelling patterns, and confident reading',
+          'Foundational reading fluency and spelling skills',
           'Personalised attention in small, supportive batches',
         ],
         schedule: 'Weekday & Weekend Batches Available',
       },
-      'reading-mastery': {
-        title: 'Reading Mastery Program',
-        age: 'Ages 10+',
-        tagline: 'Developing strong reading fluency, spelling, vocabulary, and comprehension skills for higher grades.',
+      'phonics-3-5': {
+        title: 'Phonics Class for Kids',
+        age: 'Grade 3 to 5',
+        tagline: 'Strengthening phonics knowledge, reading fluency and spelling skills.',
         highlights: [
-          'Advanced phonics, multisyllabic decoding, and word attack',
-          'Reading fluency, expression, and comprehension strategies',
-          'Vocabulary expansion and confident spelling mastery',
-          'Independent reading of stories, articles, and academic texts',
+          'Advanced phonics patterns and multisyllabic word decoding',
+          'Reading fluency, expression, and comprehension practice',
+          'Spelling rules and vocabulary building',
+          'Guided reading of sentences and stories independently',
+        ],
+        schedule: 'After-School & Weekend Batches Available',
+      },
+      'phonics-6-9': {
+        title: 'Phonics Class',
+        age: 'Grade 6 to 9',
+        tagline: 'Developing strong reading, spelling, vocabulary and comprehension skills for higher grades.',
+        highlights: [
+          'Complex word attack, roots, prefixes, and suffixes',
+          'Academic vocabulary expansion and spelling accuracy',
+          'Deep reading comprehension and analytical reading',
+          'Confident independent reading for higher-grade success',
         ],
         schedule: 'After-School & Weekend Mastery Sessions',
       },
-      'phonics-workshops': {
-        title: 'Phonics Workshops for Parents and Teachers',
-        age: 'Parents & Teachers',
-        tagline: 'Practical phonics training with effective strategies, lesson ideas, and teaching practice.',
+      'workshop-teachers-parents': {
+        title: 'Workshop for Teachers and Parents',
+        age: 'Teachers & Parents',
+        tagline: 'Practical phonics training with effective strategies, lesson ideas and teaching practice.',
         highlights: [
           'Structured phonics methodology and sound-to-print approach',
-          'Hands-on lesson planning, activities, and classroom games',
-          'Practical strategies to support struggling readers at home or school',
+          'Hands-on lesson ideas, activities, and classroom games',
+          'Effective strategies to support readers at home or school',
           'Guided teaching practice and educator mentorship',
         ],
         schedule: 'Weekend & Customised Workshop Batches',
@@ -736,18 +748,18 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
           </div>
 
           <div className="journey-path-container">
-            <div className="journey-stones-row" style={{ justifyContent: 'center' }}>
+            <div className="journey-stones-row">
               <div className="milestone-card reveal-fade-up">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-early-learning.png" alt="Phonics Classes for Kids (Ages 4–10)" width="220" height="154" loading="lazy" />
+                  <img src="/milestone-early-learning.png" alt="Phonics Class (KG to Grade 2)" width="220" height="154" loading="lazy" />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <span className="milestone-age-tag">Ages 4–10</span>
-                    <h3 className="milestone-title">Phonics Classes for Kids</h3>
-                    <p className="milestone-desc">Building a strong foundation in letter sounds, blending, reading, and spelling skills.</p>
+                    <h3 className="milestone-title">Phonics Class</h3>
+                    <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>KG to Grade 2</span>
+                    <p className="milestone-desc">Building a strong foundation in letter sounds, blending, reading and spelling skills.</p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="phonics-kids">
+                  <button className="milestone-explore-btn" data-program="phonics-kg-2">
                     Explore More →
                   </button>
                 </div>
@@ -755,15 +767,15 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
               <div className="milestone-card reveal-fade-up delay-100">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-foundational-skills.png" alt="Reading Mastery Program (Ages 10+)" width="226" height="156" loading="lazy" />
+                  <img src="/milestone-foundational-skills.png" alt="Phonics Class for Kids (Grade 3 to 5)" width="226" height="156" loading="lazy" />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <span className="milestone-age-tag">Ages 10+</span>
-                    <h3 className="milestone-title">Reading Mastery Program</h3>
-                    <p className="milestone-desc">Developing strong reading fluency, spelling, vocabulary, and comprehension skills for higher grades.</p>
+                    <h3 className="milestone-title">Phonics Class for Kids</h3>
+                    <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>Grade 3 to 5</span>
+                    <p className="milestone-desc">Strengthening phonics knowledge, reading fluency and spelling skills.</p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="reading-mastery">
+                  <button className="milestone-explore-btn" data-program="phonics-3-5">
                     Explore More →
                   </button>
                 </div>
@@ -771,15 +783,30 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
               <div className="milestone-card reveal-fade-up delay-200">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-creative-explorers.png" alt="Phonics Workshops for Parents and Teachers" width="236" height="156" loading="lazy" />
+                  <img src="/milestone-creative-explorers.png" alt="Phonics Class (Grade 6 to 9)" width="236" height="156" loading="lazy" />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <span className="milestone-age-tag">Parents &amp; Teachers</span>
-                    <h3 className="milestone-title">Phonics Workshops for Parents and Teachers</h3>
-                    <p className="milestone-desc">Practical phonics training with effective strategies, lesson ideas, and teaching practice.</p>
+                    <h3 className="milestone-title">Phonics Class</h3>
+                    <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>Grade 6 to 9</span>
+                    <p className="milestone-desc">Developing strong reading, spelling, vocabulary and comprehension skills for higher grades.</p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="phonics-workshops">
+                  <button className="milestone-explore-btn" data-program="phonics-6-9">
+                    Explore More →
+                  </button>
+                </div>
+              </div>
+
+              <div className="milestone-card reveal-fade-up delay-300">
+                <div className="milestone-stone-visual">
+                  <img src="/milestone-stem-discoverers.png" alt="Workshop for Teachers and Parents" width="236" height="158" loading="lazy" />
+                </div>
+                <div className="milestone-body">
+                  <div>
+                    <h3 className="milestone-title">Workshop for Teachers and Parents</h3>
+                    <p className="milestone-desc">Practical phonics training with effective strategies, lesson ideas and teaching practice.</p>
+                  </div>
+                  <button className="milestone-explore-btn" data-program="workshop-teachers-parents">
                     Explore More →
                   </button>
                 </div>
@@ -1279,9 +1306,10 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             <div>
               <h4 className="footer-col-title">Our Programs</h4>
               <ul className="footer-links-list">
-                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-kids">Phonics Classes for Kids (Ages 4–10)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="reading-mastery">Reading Mastery Program (Ages 10+)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-workshops">Phonics Workshops for Parents &amp; Teachers</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-kg-2">Phonics Class (KG to Grade 2)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-3-5">Phonics Class for Kids (Grade 3 to 5)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-6-9">Phonics Class (Grade 6 to 9)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="workshop-teachers-parents">Workshop for Teachers and Parents</a></li>
               </ul>
             </div>
 
