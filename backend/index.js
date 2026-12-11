@@ -90,8 +90,51 @@ app.post('/api/admin/login', (req, res) => {
 });
 
 // ── WHATSAPP AUTOMATION LINKING ──
+let wasWhatsAppConnected = false;
+let isAutoDispatchingBills = false;
+
+async function dispatchPendingBillsInBackground() {
+  if (isAutoDispatchingBills || getWhatsAppStatus().status !== 'connected') return;
+  isAutoDispatchingBills = true;
+  try {
+    const { rows } = await query(
+      `SELECT * FROM admissions WHERE whatsapp_sent = false ORDER BY created_at ASC LIMIT 50`
+    );
+    for (let i = 0; i < rows.length; i++) {
+      if (getWhatsAppStatus().status !== 'connected') break;
+      const admission = rows[i];
+      try {
+        const billMessage = formatAdmissionBillMessage(admission);
+        await sendWhatsAppMessage({
+          admissionId: admission.id,
+          type: 'bill',
+          phone: admission.parent_phone,
+          message: billMessage,
+          admission,
+        });
+      } catch (e) {
+        console.error('Auto-dispatch bill error:', e.message);
+      }
+      if (i < rows.length - 1) {
+        await new Promise((r) => setTimeout(r, Math.floor(4000 + Math.random() * 4000)));
+      }
+    }
+  } catch (err) {
+    console.error('Error in dispatchPendingBillsInBackground:', err);
+  } finally {
+    isAutoDispatchingBills = false;
+  }
+}
+
 app.get('/api/whatsapp/status', (req, res) => {
-  res.json(getWhatsAppStatus());
+  const status = getWhatsAppStatus();
+  if (status.status === 'connected' && !wasWhatsAppConnected) {
+    wasWhatsAppConnected = true;
+    dispatchPendingBillsInBackground();
+  } else if (status.status !== 'connected') {
+    wasWhatsAppConnected = false;
+  }
+  res.json(status);
 });
 
 app.post('/api/whatsapp/qr', async (req, res) => {
@@ -107,6 +150,10 @@ app.post('/api/whatsapp/confirm', async (req, res) => {
   try {
     const { phoneNumber } = req.body;
     const session = await confirmWhatsAppLink(phoneNumber || '+91 94422 66789');
+    if (session?.status === 'connected') {
+      wasWhatsAppConnected = true;
+      dispatchPendingBillsInBackground();
+    }
     res.json({ success: true, session });
   } catch (err) {
     res.status(500).json({ error: err.message });
