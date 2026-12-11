@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   AlertCircle,
   Clock,
+  Send,
 } from 'lucide-react';
 
 export default function StudentsView({
@@ -24,6 +25,10 @@ export default function StudentsView({
   onEditStudent,
   onDeleteStudent,
   onViewReceipt,
+  waStatus,
+  onSendBill,
+  onSendAllBills,
+  loading = false,
 }) {
   const [courseFilter, setCourseFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
@@ -92,6 +97,15 @@ export default function StudentsView({
             aria-label="Refresh list"
           >
             <RefreshCw className="w-3.5 h-3.5" />
+          </button>
+          <button
+            onClick={onSendAllBills}
+            disabled={loading || waStatus?.status !== 'connected' || admissions.filter((a) => !a.whatsapp_sent).length === 0}
+            title={waStatus?.status !== 'connected' ? 'Connect WhatsApp first to send bills' : 'Send all pending bills via WhatsApp with anti-ban delay'}
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+          >
+            <Send className="w-3.5 h-3.5" />
+            <span>Send All ({admissions.filter((a) => !a.whatsapp_sent).length})</span>
           </button>
           <button
             onClick={onNewAdmission}
@@ -223,6 +237,25 @@ export default function StudentsView({
                       {/* Actions */}
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1">
+                          <button
+                            onClick={() => onSendBill?.(student.id)}
+                            disabled={loading || waStatus?.status !== 'connected'}
+                            title={
+                              waStatus?.status !== 'connected'
+                                ? 'Connect WhatsApp first'
+                                : student.whatsapp_sent
+                                ? 'Bill already sent (click to resend)'
+                                : 'Send Bill via WhatsApp'
+                            }
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors disabled:opacity-50 cursor-pointer mr-1 ${
+                              student.whatsapp_sent
+                                ? 'bg-slate-200 text-slate-600 hover:bg-slate-300'
+                                : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                            }`}
+                          >
+                            <Send className="w-3 h-3" />
+                            <span>{student.whatsapp_sent ? 'Sent' : 'Send Bill'}</span>
+                          </button>
                           <button
                             onClick={() => onViewProfile(student)}
                             className="p-1 text-slate-500 hover:text-[#4F46E5] hover:bg-indigo-50 rounded transition-colors"

@@ -1,4 +1,5 @@
 import express from 'express';
+import compression from 'compression';
 import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -17,6 +18,8 @@ import {
 
 const app = express();
 const port = process.env.PORT || 3001;
+
+app.use(compression());
 
 // ── SECURITY & CORS RESTRICTIONS ──
 // Allow requests from official domains, Vercel deployments, and local dev
@@ -145,13 +148,7 @@ app.get('/api/admissions', async (req, res) => {
 
 app.post('/api/admissions', async (req, res) => {
   try {
-    // 1. WhatsApp link enforcement rule
     const waStatus = getWhatsAppStatus();
-    if (waStatus.status !== 'connected') {
-      return res.status(400).json({
-        error: 'WhatsApp is not linked. Please connect WhatsApp in the Linking tab first to enable automated bill dispatch.',
-      });
-    }
 
     const {
       studentName,
@@ -210,15 +207,18 @@ app.post('/api/admissions', async (req, res) => {
 
     const createdAdmission = insertResult.rows[0];
 
-    // 2. Automatically dispatch admission bill (with Professional PDF) to parent's WhatsApp
+    // 2. Automatically dispatch admission bill only if WhatsApp is connected
     const billMessage = formatAdmissionBillMessage(createdAdmission);
-    const waDispatch = await sendWhatsAppMessage({
-      admissionId: createdAdmission.id,
-      type: 'bill',
-      phone: parentPhone,
-      message: billMessage,
-      admission: createdAdmission,
-    });
+    let waDispatch = { sent: false, reason: 'WhatsApp not connected' };
+    if (waStatus.status === 'connected') {
+      waDispatch = await sendWhatsAppMessage({
+        admissionId: createdAdmission.id,
+        type: 'bill',
+        phone: parentPhone,
+        message: billMessage,
+        admission: createdAdmission,
+      });
+    }
 
     res.json({
       success: true,
@@ -228,6 +228,80 @@ app.post('/api/admissions', async (req, res) => {
     });
   } catch (err) {
     console.error('Error creating admission:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Helper for anti-ban randomized human-like delay (4s - 8s)
+const antiBanDelay = (minMs = 4000, maxMs = 8000) =>
+  new Promise((resolve) => setTimeout(resolve, Math.floor(minMs + Math.random() * (maxMs - minMs))));
+
+// Send single admission bill via WhatsApp
+app.post('/api/admissions/:id/send-bill', async (req, res) => {
+  try {
+    if (getWhatsAppStatus().status !== 'connected') {
+      return res.status(400).json({ error: 'WhatsApp is not connected. Please pair WhatsApp first.' });
+    }
+    const { id } = req.params;
+    const { rows } = await query('SELECT * FROM admissions WHERE id = $1', [id]);
+    if (rows.length === 0) {
+      return res.status(404).json({ error: 'Admission record not found.' });
+    }
+    const admission = rows[0];
+    const billMessage = formatAdmissionBillMessage(admission);
+    const waDispatch = await sendWhatsAppMessage({
+      admissionId: admission.id,
+      type: 'bill',
+      phone: admission.parent_phone,
+      message: billMessage,
+      admission,
+    });
+    res.json({ success: true, whatsappDispatch: waDispatch });
+  } catch (err) {
+    console.error('Error sending bill:', err);
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// Send all unsent bills via WhatsApp with anti-ban sequential delays
+app.post('/api/admissions/send-all-bills', async (req, res) => {
+  try {
+    if (getWhatsAppStatus().status !== 'connected') {
+      return res.status(400).json({ error: 'WhatsApp is not connected. Please pair WhatsApp first.' });
+    }
+    const { rows } = await query(
+      `SELECT * FROM admissions WHERE whatsapp_sent = false ORDER BY created_at ASC LIMIT 50`
+    );
+    if (rows.length === 0) {
+      return res.json({ success: true, sentCount: 0, failedCount: 0, message: 'No pending bills to send.' });
+    }
+
+    let sentCount = 0;
+    let failedCount = 0;
+    for (let i = 0; i < rows.length; i++) {
+      const admission = rows[i];
+      try {
+        const billMessage = formatAdmissionBillMessage(admission);
+        const result = await sendWhatsAppMessage({
+          admissionId: admission.id,
+          type: 'bill',
+          phone: admission.parent_phone,
+          message: billMessage,
+          admission,
+        });
+        if (result?.sent !== false) sentCount++;
+        else failedCount++;
+      } catch (e) {
+        failedCount++;
+      }
+      if (i < rows.length - 1) {
+        await antiBanDelay(4000, 8000);
+      }
+    }
+
+    res.json({ success: true, sentCount, failedCount, total: rows.length });
+  } catch (err) {
+    console.error('Error in send-all-bills:', err);
     res.status(500).json({ error: err.message });
   }
 });

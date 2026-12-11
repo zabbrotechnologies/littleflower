@@ -108,20 +108,18 @@ export default function ExpiryRemindersView({
             {autoReminderEnabled ? 'Auto Reminder: ON' : 'Auto Reminder: OFF'}
           </button>
 
-          <button
-            type="button"
-            onClick={() => onSendBulkReminders?.(categorized.map((r) => r.id))}
-            disabled={loading || !isWhatsAppConnected || categorized.length === 0}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold shadow-xs transition-colors disabled:opacity-40 cursor-pointer"
-            title={
-              !isWhatsAppConnected
-                ? 'Link WhatsApp first to send manual reminders'
-                : 'Send manual reminder to all students in the current list'
-            }
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>Send Reminder ({categorized.length})</span>
-          </button>
+          {isWhatsAppConnected && (
+            <button
+              type="button"
+              onClick={() => onSendBulkReminders?.(categorized.map((r) => r.id))}
+              disabled={loading || categorized.length === 0}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors disabled:opacity-40 cursor-pointer"
+              title="Send reminder to all students in the current list via WhatsApp"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>Remind All ({categorized.length})</span>
+            </button>
+          )}
         </div>
       </div>
 

@@ -19,7 +19,7 @@ const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'billing', label: 'Billing & Admissions', icon: Receipt },
   { id: 'students', label: 'Students', icon: Users },
-  { id: 'reminders', label: 'Expiry Reminders', icon: BellRing },
+  { id: 'reminders', label: 'Reminder', icon: BellRing },
   { id: 'payments', label: 'Payment History', icon: CreditCard },
   { id: 'reports', label: 'Reports & Analytics', icon: BarChart3 },
   { id: 'whatsapp', label: 'WhatsApp Integration', icon: Smartphone },

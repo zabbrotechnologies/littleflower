@@ -82,15 +82,15 @@ export default function BillingView({
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* WhatsApp Gate Warning if not connected */}
+      {/* WhatsApp Info Banner if not connected */}
       {waStatus?.status !== 'connected' && (
         <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
             <div className="text-xs text-amber-900">
-              <span className="font-semibold block">WhatsApp Pairing Required for Billing</span>
+              <span className="font-semibold block">WhatsApp Not Connected (Offline Billing Mode)</span>
               <span>
-                To send official automated fee receipts to parents, please pair WhatsApp first.
+                Bills will still be saved to the database. You can send them later from the Students tab once WhatsApp is connected.
               </span>
             </div>
           </div>
@@ -459,7 +459,7 @@ export default function BillingView({
 
           <button
             type="submit"
-            disabled={loading || waStatus?.status !== 'connected'}
+            disabled={loading}
             className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
           >
             <Send className="w-4 h-4" />
@@ -467,7 +467,7 @@ export default function BillingView({
               {loading
                 ? 'Processing Admission...'
                 : waStatus?.status !== 'connected'
-                ? 'Pair WhatsApp to Generate Bill'
+                ? 'Generate Invoice & Save Bill'
                 : 'Generate Invoice & Dispatch WhatsApp Bill'}
             </span>
           </button>

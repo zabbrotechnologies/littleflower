@@ -188,14 +188,8 @@ export default function AdminDashboard({ onClose, onLogout }) {
     }
   };
 
-  // Submit Admission & Auto-Dispatch Bill
+  // Submit Admission & Auto-Dispatch Bill (works even if WhatsApp is offline)
   const handleAdmissionSubmit = async (formData) => {
-    if (waStatus.status !== 'connected') {
-      showToast('Please pair WhatsApp first to enable automated bill dispatch.', 'error');
-      setActiveTab('whatsapp');
-      return;
-    }
-
     setLoading(true);
     try {
       const res = await fetch(`${apiUrl}/api/admissions`, {
@@ -432,6 +426,36 @@ export default function AdminDashboard({ onClose, onLogout }) {
               onEditStudent={setEditingStudent}
               onDeleteStudent={setDeletingStudent}
               onViewReceipt={setSelectedReceipt}
+              waStatus={waStatus}
+              loading={loading}
+              onSendBill={async (id) => {
+                setLoading(true);
+                try {
+                  const res = await fetch(`${apiUrl}/api/admissions/${id}/send-bill`, { method: 'POST' });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || 'Failed to send bill');
+                  showToast('Bill sent via WhatsApp!');
+                  fetchAdmissions();
+                } catch (err) {
+                  showToast(err.message, 'error');
+                } finally {
+                  setLoading(false);
+                }
+              }}
+              onSendAllBills={async () => {
+                setLoading(true);
+                try {
+                  const res = await fetch(`${apiUrl}/api/admissions/send-all-bills`, { method: 'POST' });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || 'Failed to send bills');
+                  showToast(`Sent ${data.sentCount} bill(s) via WhatsApp with anti-ban protection!`);
+                  fetchAdmissions();
+                } catch (err) {
+                  showToast(err.message, 'error');
+                } finally {
+                  setLoading(false);
+                }
+              }}
             />
           )}
 
