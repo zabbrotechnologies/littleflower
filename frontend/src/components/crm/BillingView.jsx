@@ -463,13 +463,7 @@ export default function BillingView({
             className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
           >
             <Send className="w-4 h-4" />
-            <span>
-              {loading
-                ? 'Processing Admission...'
-                : waStatus?.status !== 'connected'
-                ? 'Generate Invoice & Save Bill'
-                : 'Generate Invoice & Dispatch WhatsApp Bill'}
-            </span>
+            <span>{loading ? 'Saving...' : 'Save'}</span>
           </button>
         </div>
       </form>

@@ -12,12 +12,14 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
+  Send,
 } from 'lucide-react';
 import logoImg from '../../assets/logo.png';
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'billing', label: 'Billing & Admissions', icon: Receipt },
+  { id: 'send-bills', label: 'Send Bills', icon: Send },
   { id: 'students', label: 'Students', icon: Users },
   { id: 'reminders', label: 'Reminder', icon: BellRing },
   { id: 'payments', label: 'Payment History', icon: CreditCard },
