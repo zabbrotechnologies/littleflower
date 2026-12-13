@@ -671,24 +671,39 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
                   loading="lazy"
                 />
 
-                <button className="tree-tag tag-learning active" data-topic="learning" aria-label="Learning">
-                  <img src="/tag-1.png" alt="Learning wooden hanging signboard" loading="lazy" />
+                <button className="tree-tag tag-learning active" data-topic="foundation" aria-label="1. Strong Phonics Foundation">
+                  <img src="/tag-1.png" alt="Strong Phonics Foundation" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '38% 10% 12%', background: '#F6D7A7', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 800, color: '#3B1E08', lineHeight: 1.15, padding: '2px 4px', textAlign: 'center', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)' }}>
+                    1. Strong Phonics Foundation
+                  </span>
                 </button>
 
-                <button className="tree-tag tag-creativity" data-topic="creativity" aria-label="Creativity">
-                  <img src="/tag-2.png" alt="Creativity wooden hanging signboard" loading="lazy" />
+                <button className="tree-tag tag-creativity" data-topic="step-by-step" aria-label="2. Step-by-Step Learning">
+                  <img src="/tag-2.png" alt="Step-by-Step Learning" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '38% 10% 12%', background: '#F6D7A7', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 800, color: '#3B1E08', lineHeight: 1.15, padding: '2px 4px', textAlign: 'center', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)' }}>
+                    2. Step-by-Step Learning
+                  </span>
                 </button>
 
-                <button className="tree-tag tag-growth" data-topic="growth" aria-label="Growth">
-                  <img src="/tag-4.png" alt="Growth wooden hanging signboard" loading="lazy" />
+                <button className="tree-tag tag-growth" data-topic="confident" aria-label="3. Confident Reading">
+                  <img src="/tag-4.png" alt="Confident Reading" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '38% 10% 12%', background: '#F6D7A7', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 800, color: '#3B1E08', lineHeight: 1.15, padding: '2px 4px', textAlign: 'center', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)' }}>
+                    3. Confident Reading
+                  </span>
                 </button>
 
-                <button className="tree-tag tag-friendship" data-topic="friendship" aria-label="Friendship">
-                  <img src="/tag-5.png" alt="Friendship wooden hanging signboard" loading="lazy" />
+                <button className="tree-tag tag-friendship" data-topic="personalised" aria-label="4. Personalised Attention">
+                  <img src="/tag-5.png" alt="Personalised Attention" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '38% 10% 12%', background: '#F6D7A7', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 800, color: '#3B1E08', lineHeight: 1.15, padding: '2px 4px', textAlign: 'center', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)' }}>
+                    4. Personalised Attention
+                  </span>
                 </button>
 
-                <button className="tree-tag tag-values" data-topic="values" aria-label="Values">
-                  <img src="/tag-3.png" alt="Values wooden hanging signboard" loading="lazy" />
+                <button className="tree-tag tag-values" data-topic="educators" aria-label="5. Experienced Educators">
+                  <img src="/tag-3.png" alt="Experienced Educators" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '38% 10% 12%', background: '#F6D7A7', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.62rem', fontWeight: 800, color: '#3B1E08', lineHeight: 1.15, padding: '2px 4px', textAlign: 'center', boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.1)' }}>
+                    5. Experienced Educators
+                  </span>
                 </button>
               </div>
 
@@ -751,11 +766,14 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             <div className="journey-stones-row">
               <div className="milestone-card reveal-fade-up">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-early-learning.png" alt="Phonics Class (KG to Grade 2)" width="220" height="154" loading="lazy" />
+                  <img src="/milestone-early-learning.png" alt="Phonics Class for Kids (KG to Grade 2)" width="220" height="154" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                    KG to Grade 2
+                  </span>
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <h3 className="milestone-title">Phonics Class</h3>
+                    <h3 className="milestone-title">Phonics Class for Kids</h3>
                     <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>KG to Grade 2</span>
                     <p className="milestone-desc">Building a strong foundation in letter sounds, blending, reading and spelling skills.</p>
                   </div>
@@ -768,6 +786,9 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
               <div className="milestone-card reveal-fade-up delay-100">
                 <div className="milestone-stone-visual">
                   <img src="/milestone-foundational-skills.png" alt="Phonics Class for Kids (Grade 3 to 5)" width="226" height="156" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                    Grade 3 to 5
+                  </span>
                 </div>
                 <div className="milestone-body">
                   <div>
@@ -783,11 +804,14 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
               <div className="milestone-card reveal-fade-up delay-200">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-creative-explorers.png" alt="Phonics Class (Grade 6 to 9)" width="236" height="156" loading="lazy" />
+                  <img src="/milestone-creative-explorers.png" alt="Reading Mastery (Grade 6 to 9)" width="236" height="156" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                    Grade 6 to 9
+                  </span>
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <h3 className="milestone-title">Phonics Class</h3>
+                    <h3 className="milestone-title">Reading Mastery</h3>
                     <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>Grade 6 to 9</span>
                     <p className="milestone-desc">Developing strong reading, spelling, vocabulary and comprehension skills for higher grades.</p>
                   </div>
@@ -800,6 +824,9 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
               <div className="milestone-card reveal-fade-up delay-300">
                 <div className="milestone-stone-visual">
                   <img src="/milestone-stem-discoverers.png" alt="Workshop for Teachers and Parents" width="236" height="158" loading="lazy" />
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.74rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                    Parents &amp; Teachers
+                  </span>
                 </div>
                 <div className="milestone-body">
                   <div>
