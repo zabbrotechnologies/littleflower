@@ -20,20 +20,20 @@ export default function InvoiceModal({ receipt, onClose }) {
         </button>
 
         {/* Invoice Header */}
-        <div className="flex items-center justify-between pb-6 border-b border-[#E8EDF3]">
-          <div className="flex items-center gap-3">
-            <img src={logoImg} alt="Logo" className="h-10 w-auto object-contain" />
-            <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-6 pt-2 pr-8 border-b border-[#E8EDF3]">
+          <div className="flex items-center gap-3 min-w-0">
+            <img src={logoImg} alt="Logo" className="h-10 w-auto max-w-[110px] object-contain shrink-0" />
+            <div className="min-w-0">
               <h2 className="text-sm font-bold text-[#172033] tracking-tight">
                 Little Flowers Academy
               </h2>
               <p className="text-[11px] text-[#64748B]">
-                Official Admission & Fee Receipt
+                Official Admission &amp; Fee Receipt
               </p>
             </div>
           </div>
 
-          <div className="text-right">
+          <div className="sm:text-right shrink-0">
             <span className="font-mono text-xs font-bold text-[#4F46E5] block">
               {receipt.receipt_no}
             </span>
@@ -48,7 +48,7 @@ export default function InvoiceModal({ receipt, onClose }) {
         </div>
 
         {/* Billed To / Student Details */}
-        <div className="py-4 grid grid-cols-2 gap-4 text-xs border-b border-[#E8EDF3]">
+        <div className="py-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs border-b border-[#E8EDF3]">
           <div>
             <span className="text-[10px] uppercase font-bold text-[#64748B] tracking-wider block mb-1">
               Student Details

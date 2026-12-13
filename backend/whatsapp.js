@@ -384,48 +384,46 @@ export function getWhatsAppStatus() {
 
 // Format Official Admission Bill Message
 export function formatAdmissionBillMessage(admission) {
-  return `🎓 *LITTLE FLOWERS ACADEMY*
-━━━━━━━━━━━━━━━━━━━━━━
-📄 *OFFICIAL ADMISSION & FEE RECEIPT*
-━━━━━━━━━━━━━━━━━━━━━━
-*Receipt No:* ${admission.receipt_no}
-*Date:* ${new Date(admission.payment_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+  return `*LITTLE FLOWERS ACADEMY*
+Official Admission & Fee Receipt
 
-👤 *Student Details:*
-• Name: *${admission.student_name}*
-• Program: *${admission.program}*
+Receipt No: *${admission.receipt_no}*
+Date: ${new Date(admission.payment_date).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
 
-💳 *Payment & Validity:*
-• Amount Paid: *₹${Number(admission.amount).toLocaleString('en-IN')}*
-• Mode: ${admission.payment_mode || 'UPI'}
-• Validity: *${new Date(admission.validity_start).toLocaleDateString('en-IN')}* to *${new Date(admission.validity_end).toLocaleDateString('en-IN')}*
+*Student Details*
+Name: ${admission.student_name}
+Program: ${admission.program}
 
-📎 *Your official PDF receipt is attached above.*
-📞 Support: +91 94422 66789`;
+*Payment & Validity*
+Amount Paid: Rs. ${Number(admission.amount).toLocaleString('en-IN')}
+Mode: ${admission.payment_mode || 'UPI'}
+Validity: ${new Date(admission.validity_start).toLocaleDateString('en-IN')} to ${new Date(admission.validity_end).toLocaleDateString('en-IN')}
+
+Your official PDF receipt is attached above.
+Thank you for choosing Little Flowers Academy.
+
+Support: +91 94896 92431 / +91 93635 45334`;
 }
 
 // Format 3-Day Expiry Reminder Message
 export function formatExpiryReminderMessage(admission, daysRemaining = 3) {
-  return `🔔 *FEES RENEWAL REMINDER*
-*Little Flowers Academy*
-━━━━━━━━━━━━━━━━━━━━━━
-Dear *${admission.parent_name}*,
+  return `*LITTLE FLOWERS ACADEMY*
+Fee Renewal Reminder
 
-Warm greetings from Little Flowers Academy! 🌸
+Dear ${admission.parent_name},
 
 This is a gentle reminder that the monthly academy fee validity for your child *${admission.student_name}* (${admission.program}) is due to expire in *${daysRemaining} days* on *${new Date(admission.validity_end).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}*.
 
-📌 *Renewal Details:*
-• Student: *${admission.student_name}*
-• Course: ${admission.program}
-• Monthly Fee: *₹${Number(admission.amount).toLocaleString('en-IN')}*
-• Expiry Date: *${new Date(admission.validity_end).toLocaleDateString('en-IN')}*
+*Renewal Details*
+Student: ${admission.student_name}
+Course: ${admission.program}
+Monthly Fee: Rs. ${Number(admission.amount).toLocaleString('en-IN')}
+Expiry Date: ${new Date(admission.validity_end).toLocaleDateString('en-IN')}
 
 Kindly complete the renewal on or before the due date to ensure uninterrupted classes.
 
-━━━━━━━━━━━━━━━━━━━━━━
-💳 Pay via GPay / PhonePe / Cash at Academy Desk
-📞 Queries? Call/WhatsApp: +91 94422 66789`;
+Thank you for choosing Little Flowers Academy.
+Queries: +91 94896 92431 / +91 93635 45334`;
 }
 
 // Send REAL WhatsApp message (with Professional PDF attachment for bills)
