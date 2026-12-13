@@ -767,7 +767,7 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
               <div className="milestone-card reveal-fade-up">
                 <div className="milestone-stone-visual">
                   <img src="/milestone-early-learning.png" alt="Phonics Class for Kids (KG to Grade 2)" width="220" height="154" loading="lazy" />
-                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: 'radial-gradient(ellipse at center, #F5E1C0 55%, rgba(245,225,192,0) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', textShadow: '0 1px 0 rgba(255,255,255,0.65)' }}>
                     KG to Grade 2
                   </span>
                 </div>
@@ -786,7 +786,7 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
               <div className="milestone-card reveal-fade-up delay-100">
                 <div className="milestone-stone-visual">
                   <img src="/milestone-foundational-skills.png" alt="Phonics Class for Kids (Grade 3 to 5)" width="226" height="156" loading="lazy" />
-                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: 'radial-gradient(ellipse at center, #F5E1C0 55%, rgba(245,225,192,0) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', textShadow: '0 1px 0 rgba(255,255,255,0.65)' }}>
                     Grade 3 to 5
                   </span>
                 </div>
@@ -805,7 +805,7 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
               <div className="milestone-card reveal-fade-up delay-200">
                 <div className="milestone-stone-visual">
                   <img src="/milestone-creative-explorers.png" alt="Reading Mastery (Grade 6 to 9)" width="236" height="156" loading="lazy" />
-                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: 'radial-gradient(ellipse at center, #F5E1C0 55%, rgba(245,225,192,0) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.78rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', textShadow: '0 1px 0 rgba(255,255,255,0.65)' }}>
                     Grade 6 to 9
                   </span>
                 </div>
@@ -824,7 +824,7 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
               <div className="milestone-card reveal-fade-up delay-300">
                 <div className="milestone-stone-visual">
                   <img src="/milestone-stem-discoverers.png" alt="Workshop for Teachers and Parents" width="236" height="158" loading="lazy" />
-                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: '#F7E7CE', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.74rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', boxShadow: 'inset 0 1px 3px rgba(0,0,0,0.08)' }}>
+                  <span style={{ position: 'absolute', inset: '34% 18% 20%', background: 'radial-gradient(ellipse at center, #F5E1C0 55%, rgba(245,225,192,0) 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.74rem', fontWeight: 800, color: '#3B1E66', padding: '4px 6px', textAlign: 'center', textShadow: '0 1px 0 rgba(255,255,255,0.65)' }}>
                     Parents &amp; Teachers
                   </span>
                 </div>

@@ -28,7 +28,7 @@ export default function BillingView({
     address: '',
 
     // Section B - Course Info
-    program: 'Montessori Early Years',
+    program: 'Phonics Class for Kids (KG to Grade 2)',
     courseDuration: '1 Month (30 Days)',
     validityDays: 30,
     learningMode: 'In-Person Academy',
@@ -250,11 +250,10 @@ export default function BillingView({
                 onChange={(e) => setFormData({ ...formData, program: e.target.value })}
                 className="w-full px-3 py-2 rounded-lg border border-[#E8EDF3] bg-white text-xs text-[#172033] focus:outline-none focus:ring-1 focus:ring-[#4F46E5]"
               >
-                <option value="Montessori Early Years">Montessori Early Years</option>
-                <option value="Abacus Mental Math">Abacus Mental Math</option>
-                <option value="Academic Tuition">Academic Tuition</option>
-                <option value="Handwriting & Motor Skills">Handwriting & Motor Skills</option>
-                <option value="Early Phonics & Language">Early Phonics & Language</option>
+                <option value="Phonics Class for Kids (KG to Grade 2)">Phonics Class for Kids (KG to Grade 2)</option>
+                <option value="Phonics Class for Kids (Grade 3 to 5)">Phonics Class for Kids (Grade 3 to 5)</option>
+                <option value="Reading Mastery (Grade 6 to 9)">Reading Mastery (Grade 6 to 9)</option>
+                <option value="Workshop for Teachers and Parents">Workshop for Teachers and Parents</option>
               </select>
             </div>
 
