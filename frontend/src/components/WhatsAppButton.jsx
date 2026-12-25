@@ -46,7 +46,7 @@ export default function WhatsAppButton() {
 
           {/* Button */}
           <a
-            href="https://wa.me/?text=Hello%2C%20I'm%20interested%20in%20Little%20Flowers%20Academy%20admissions"
+            href="https://wa.me/919489692431?text=Hello%2C%20I'm%20interested%20in%20Little%20Flowers%20Academy%20admissions"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with Little Flowers Academy on WhatsApp"

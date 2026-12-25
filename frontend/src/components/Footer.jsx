@@ -137,7 +137,7 @@ export default function Footer() {
 
             <div className="mt-5">
               <a
-                href="https://wa.me/?text=Hello%2C%20I'm%20interested%20in%20Little%20Flowers%20Academy"
+                href="https://wa.me/919489692431?text=Hello%2C%20I'm%20interested%20in%20Little%20Flowers%20Academy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] px-5 py-2.5 text-xs font-bold text-white transition-all shadow-md shadow-[#25D366]/20"

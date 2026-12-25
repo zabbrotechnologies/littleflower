@@ -73,7 +73,7 @@ export default function AdmissionCTA() {
 
           {/* Button 3: WhatsApp Us */}
           <a
-            href="https://wa.me/?text=Hello%2C%20I'm%20interested%20in%20Little%20Flowers%20Academy%20admissions"
+            href="https://wa.me/919489692431?text=Hello%2C%20I'm%20interested%20in%20Little%20Flowers%20Academy%20admissions"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] px-7 py-4 font-bold text-white shadow-[0_10px_28px_rgba(37,211,102,0.25)] transition-all duration-300 hover:-translate-y-0.5 text-sm sm:text-base cursor-pointer"
