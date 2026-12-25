@@ -17,8 +17,57 @@ const REVIEW_IMAGES = [
   },
 ];
 
+const NURTURE_ITEMS = [
+  {
+    id: 'confidence',
+    label: 'Reading Confidence',
+    icon: '/nurture-reading-confidence.png',
+    headline: 'From Hesitant to Proud Reader',
+    description:
+      'Step-by-step encouragement helps every child attempt new words without fear of mistakes, celebrating small wins every session.',
+    highlights: ['Gentle read-aloud practice', 'Positive praise & milestones', 'Independent word decoding'],
+    accent: '#FFF4F7',
+    border: '#F7C6D6',
+  },
+  {
+    id: 'phonics',
+    label: 'Phonics Skills',
+    icon: '/nurture-phonics-skills.png',
+    headline: 'Strong Sound-to-Letter Foundations',
+    description:
+      'Children master letter sounds, blending, and segmenting through playful multi-sensory activities they actually look forward to.',
+    highlights: ['42 core letter sounds', 'Blending & word building', 'Action-based sound recall'],
+    accent: '#FFF9E8',
+    border: '#F4DF9E',
+  },
+  {
+    id: 'fluency',
+    label: 'Reading Fluency',
+    icon: '/nurture-reading-fluency.png',
+    headline: 'Smooth, Expressive & Accurate Reading',
+    description:
+      'Guided reading routines build speed, natural expression, and comprehension so children read sentences effortlessly.',
+    highlights: ['Sight word recognition', 'Rhythm & expression practice', 'Sentence comprehension'],
+    accent: '#F1F7FF',
+    border: '#C6DCF8',
+  },
+  {
+    id: 'love',
+    label: 'Love for Reading',
+    icon: '/nurture-love-reading.png',
+    headline: 'Sparking a Lifelong Joy for Books',
+    description:
+      'Engaging picture stories, interactive discussions, and imaginative activities turn reading from a chore into a favorite habit.',
+    highlights: ['Curated fun storybooks', 'Storytelling & role play', 'Daily curiosity & wonder'],
+    accent: '#F7F1FF',
+    border: '#DEC9F6',
+  },
+];
+
 export default function LittleFlowerSite({ onOpenAdmin }) {
   const [activeReview, setActiveReview] = useState(null);
+  const [activeNurtureId, setActiveNurtureId] = useState(NURTURE_ITEMS[0].id);
+  const activeNurture = NURTURE_ITEMS.find((item) => item.id === activeNurtureId) || NURTURE_ITEMS[0];
   useEffect(() => {
     // 01. Sticky Header
     const header = document.querySelector('.site-header');
@@ -1070,23 +1119,51 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
             <div className="nurture-strip-box reveal-fade-up delay-300">
               <div className="nurture-pill-header">What We Nurture</div>
-              <div className="nurture-items-grid">
-                <div className="nurture-item">
-                  <img src="/nurture-reading-confidence.png" alt="Reading Confidence" loading="lazy" />
-                  <span className="nurture-label">Reading Confidence</span>
+              <p className="nurture-hint">Click any pillar to explore how we help your child grow</p>
+              <div className="nurture-items-grid" role="tablist" aria-label="What We Nurture pillars">
+                {NURTURE_ITEMS.map((item) => {
+                  const isActive = item.id === activeNurtureId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls={`nurture-panel-${item.id}`}
+                      className={`nurture-item ${isActive ? 'is-active' : ''}`}
+                      onClick={() => setActiveNurtureId(item.id)}
+                    >
+                      <span className="nurture-icon-wrap">
+                        <img src={item.icon} alt="" aria-hidden="true" loading="lazy" />
+                      </span>
+                      <span className="nurture-label">{item.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div
+                key={activeNurture.id}
+                id={`nurture-panel-${activeNurture.id}`}
+                role="tabpanel"
+                className="nurture-detail-panel"
+                style={{
+                  '--nurture-accent': activeNurture.accent,
+                  '--nurture-border': activeNurture.border,
+                }}
+              >
+                <div className="nurture-detail-copy">
+                  <h4>{activeNurture.headline}</h4>
+                  <p>{activeNurture.description}</p>
                 </div>
-                <div className="nurture-item">
-                  <img src="/nurture-phonics-skills.png" alt="Phonics Skills" loading="lazy" />
-                  <span className="nurture-label">Phonics Skills</span>
-                </div>
-                <div className="nurture-item">
-                  <img src="/nurture-reading-fluency.png" alt="Reading Fluency" loading="lazy" />
-                  <span className="nurture-label">Reading Fluency</span>
-                </div>
-                <div className="nurture-item">
-                  <img src="/nurture-love-reading.png" alt="Love for Reading" loading="lazy" />
-                  <span className="nurture-label">Love for Reading</span>
-                </div>
+                <ul className="nurture-detail-list">
+                  {activeNurture.highlights.map((point) => (
+                    <li key={point}>
+                      <span className="nurture-check" aria-hidden="true">✓</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
