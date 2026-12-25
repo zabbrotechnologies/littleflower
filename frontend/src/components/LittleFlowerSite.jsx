@@ -265,34 +265,22 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
 
     // 06. Programs Milestone Cards Modal
     const programDetailsData = {
-      'phonics-kg-2': {
-        title: 'Phonics Class',
-        age: 'KG to Grade 2',
-        tagline: 'Building a strong foundation in letter sounds, blending, reading and spelling skills.',
+      'complete-phonics': {
+        title: 'Complete Phonics & Reading Program',
+        age: 'KG to Grade 5',
+        tagline: 'A comprehensive program from basic to advanced phonics, blending, spelling and reading fluency.',
         highlights: [
           'Letter sounds, phonemic awareness, and sound-to-print mastery',
-          'Step-by-step blending and decoding for early readers',
-          'Foundational reading fluency and spelling skills',
+          'Step-by-step blending, decoding, and multisyllabic words',
+          'Spelling rules, vocabulary building, and reading fluency',
           'Personalised attention in small, supportive batches',
         ],
         schedule: 'Weekday & Weekend Batches Available',
       },
-      'phonics-3-5': {
-        title: 'Phonics Class for Kids',
-        age: 'Grade 3 to 5',
-        tagline: 'Strengthening phonics knowledge, reading fluency and spelling skills.',
-        highlights: [
-          'Advanced phonics patterns and multisyllabic word decoding',
-          'Reading fluency, expression, and comprehension practice',
-          'Spelling rules and vocabulary building',
-          'Guided reading of sentences and stories independently',
-        ],
-        schedule: 'After-School & Weekend Batches Available',
-      },
-      'phonics-6-9': {
-        title: 'Phonics Class',
+      'reading-mastery': {
+        title: 'Reading Mastery',
         age: 'Grade 6 to 9',
-        tagline: 'Developing strong reading, spelling, vocabulary and comprehension skills for higher grades.',
+        tagline: 'Developing advanced reading, vocabulary, spelling and comprehension skills.',
         highlights: [
           'Complex word attack, roots, prefixes, and suffixes',
           'Academic vocabulary expansion and spelling accuracy',
@@ -301,9 +289,9 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
         ],
         schedule: 'After-School & Weekend Mastery Sessions',
       },
-      'workshop-teachers-parents': {
-        title: 'Workshop for Teachers and Parents',
-        age: 'Teachers & Parents',
+      'professional-training': {
+        title: 'Professional Phonics Training',
+        age: 'For Parents & Teachers',
         tagline: 'Practical phonics training with effective strategies, lesson ideas and teaching practice.',
         highlights: [
           'Structured phonics methodology and sound-to-print approach',
@@ -797,7 +785,7 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
       </div>
 
       {/* ========================================================================
-           SECTION 04: PROGRAMS — STEPPING STONES MILESTONES
+           SECTION 04: PROGRAMS — EXPLORE OUR PROGRAMS (3 CARDS)
            ======================================================================== */}
       <section className="section-wrapper programs-section" id="programs">
         <div className="container">
@@ -805,72 +793,72 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             <div className="section-eyebrow">
               <span>👣</span> Our Programs
             </div>
-            <h2 className="section-title">Our Learning Programs</h2>
+            <h2 className="section-title programs-accent-title">Explore Our Programs</h2>
             <p className="section-subtitle">
-              Explore our specialized programs for children, parents, and teachers.
+              Specialized learning programs for children, parents, and teachers.
             </p>
           </div>
 
           <div className="journey-path-container">
-            <div className="journey-stones-row">
-              <div className="milestone-card reveal-fade-up">
+            <div className="journey-stones-row journey-stones-row--three">
+              <div className="milestone-card milestone-card--featured reveal-fade-up">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-early-learning.png" alt="Phonics Class for Kids (KG to Grade 2)" width="220" height="154" loading="lazy" />
+                  <img
+                    src="/program-stone-complete.png"
+                    alt="Complete Phonics & Reading Program (KG to Grade 5)"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <h3 className="milestone-title">Phonics Class for Kids</h3>
-                    <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>KG to Grade 2</span>
-                    <p className="milestone-desc">Building a strong foundation in letter sounds, blending, reading and spelling skills.</p>
+                    <span className="milestone-age-tag milestone-age-tag--yellow">KG to Grade 5</span>
+                    <p className="milestone-desc">
+                      A comprehensive program from basic to advanced phonics, blending, spelling and reading fluency.
+                    </p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="phonics-kg-2">
+                  <button className="milestone-explore-btn milestone-explore-btn--cream" data-program="complete-phonics">
                     Explore More →
                   </button>
                 </div>
               </div>
 
-              <div className="milestone-card reveal-fade-up delay-100">
+              <div className="milestone-card milestone-card--featured reveal-fade-up delay-100">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-foundational-skills.png" alt="Phonics Class for Kids (Grade 3 to 5)" width="226" height="156" loading="lazy" />
+                  <img
+                    src="/program-stone-mastery.png"
+                    alt="Reading Mastery (Grade 6 to 9)"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <h3 className="milestone-title">Phonics Class for Kids</h3>
-                    <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>Grade 3 to 5</span>
-                    <p className="milestone-desc">Strengthening phonics knowledge, reading fluency and spelling skills.</p>
+                    <span className="milestone-age-tag milestone-age-tag--yellow">Grade 6 to 9</span>
+                    <p className="milestone-desc">
+                      Developing advanced reading, vocabulary, spelling and comprehension skills.
+                    </p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="phonics-3-5">
+                  <button className="milestone-explore-btn milestone-explore-btn--cream" data-program="reading-mastery">
                     Explore More →
                   </button>
                 </div>
               </div>
 
-              <div className="milestone-card reveal-fade-up delay-200">
+              <div className="milestone-card milestone-card--featured reveal-fade-up delay-200">
                 <div className="milestone-stone-visual">
-                  <img src="/milestone-creative-explorers.png" alt="Reading Mastery (Grade 6 to 9)" width="236" height="156" loading="lazy" />
+                  <img
+                    src="/program-stone-training.png"
+                    alt="Professional Phonics Training (For Parents & Teachers)"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="milestone-body">
                   <div>
-                    <h3 className="milestone-title">Reading Mastery</h3>
-                    <span className="milestone-age-tag" style={{ background: '#FFD93D', color: '#3B1E66', fontWeight: 700, borderRadius: '999px', padding: '4px 14px', display: 'inline-block', marginBottom: '10px' }}>Grade 6 to 9</span>
-                    <p className="milestone-desc">Developing strong reading, spelling, vocabulary and comprehension skills for higher grades.</p>
+                    <span className="milestone-age-tag milestone-age-tag--yellow">For Parents &amp; Teachers</span>
+                    <p className="milestone-desc">
+                      Practical phonics training with effective strategies, lesson ideas and teaching practice.
+                    </p>
                   </div>
-                  <button className="milestone-explore-btn" data-program="phonics-6-9">
-                    Explore More →
-                  </button>
-                </div>
-              </div>
-
-              <div className="milestone-card reveal-fade-up delay-300">
-                <div className="milestone-stone-visual">
-                  <img src="/milestone-stem-discoverers.png" alt="Workshop for Teachers and Parents" width="236" height="158" loading="lazy" />
-                </div>
-                <div className="milestone-body">
-                  <div>
-                    <h3 className="milestone-title">Workshop for Teachers and Parents</h3>
-                    <p className="milestone-desc">Practical phonics training with effective strategies, lesson ideas and teaching practice.</p>
-                  </div>
-                  <button className="milestone-explore-btn" data-program="workshop-teachers-parents">
+                  <button className="milestone-explore-btn milestone-explore-btn--cream" data-program="professional-training">
                     Explore More →
                   </button>
                 </div>
@@ -1475,10 +1463,9 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             <div>
               <h4 className="footer-col-title">Our Programs</h4>
               <ul className="footer-links-list">
-                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-kg-2">Phonics Class (KG to Grade 2)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-3-5">Phonics Class for Kids (Grade 3 to 5)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="phonics-6-9">Phonics Class (Grade 6 to 9)</a></li>
-                <li><a href="#programs" className="milestone-explore-btn" data-program="workshop-teachers-parents">Workshop for Teachers and Parents</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="complete-phonics">Complete Phonics &amp; Reading (KG to Grade 5)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="reading-mastery">Reading Mastery (Grade 6 to 9)</a></li>
+                <li><a href="#programs" className="milestone-explore-btn" data-program="professional-training">Professional Phonics Training</a></li>
               </ul>
             </div>
 

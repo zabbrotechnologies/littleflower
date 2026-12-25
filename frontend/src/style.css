@@ -1212,6 +1212,87 @@ ul, ol {
   z-index: 2;
 }
 
+.journey-stones-row--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1020px;
+  gap: 28px;
+}
+
+.milestone-card--featured .milestone-stone-visual {
+  max-width: 280px;
+  height: 240px;
+  margin-bottom: -24px;
+  z-index: 2;
+}
+
+.milestone-card--featured .milestone-stone-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: none;
+}
+
+.milestone-card--featured .milestone-body {
+  padding: 46px 24px 26px;
+  border-radius: 26px;
+  background: #FFFFFF;
+  border: 1.5px solid #EFE7DC;
+  box-shadow: 0 10px 28px rgba(72, 33, 95, 0.06);
+  min-height: 255px;
+  position: relative;
+  z-index: 1;
+}
+
+.milestone-age-tag--yellow {
+  background: linear-gradient(135deg, #FFD83B 0%, #FFC719 100%);
+  color: #361354;
+  font-weight: 800;
+  font-size: 0.95rem;
+  padding: 7px 22px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 10px rgba(255, 199, 25, 0.25);
+}
+
+.milestone-card--featured .milestone-desc {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #32283A;
+  margin-bottom: 22px;
+}
+
+.milestone-explore-btn--cream {
+  width: 100%;
+  background: #FFF4DF;
+  border: 1px solid #F5E1BE;
+  color: #2E0D4A;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.milestone-explore-btn--cream:hover {
+  background: #FFD83B;
+  border-color: #FFD83B;
+  color: #2E0D4A;
+}
+
+@media (max-width: 992px) {
+  .journey-stones-row--three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 680px) {
+  .journey-stones-row--three {
+    grid-template-columns: 1fr;
+    max-width: 360px;
+  }
+}
+
 .milestone-card {
   display: flex;
   flex-direction: column;
