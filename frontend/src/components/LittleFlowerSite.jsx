@@ -863,48 +863,68 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
             </div>
             <h2 className="section-title">A Nurturing Space to Grow</h2>
             <p className="section-subtitle">
-              A place where little hearts blossom. Four core pillars designed to make every child feel cherished, encouraged, and inspired every single day.
+              A place where little learners build strong phonics and reading skills with confidence, care, and joyful learning.
             </p>
           </div>
 
-          <div className="why-us-grid">
-            <div className="why-feature-card reveal-fade-up">
-              <div className="feature-icon-wrapper">
-                <img src="/feature-icon-compass.png" alt="Compass icon for Child-Centric Learning" width="180" height="118" loading="lazy" />
+          <div className="why-us-grid why-us-grid--two-col">
+            <div className="why-feature-card why-feature-card--horizontal reveal-fade-up">
+              <div className="why-card-head">
+                <div className="feature-icon-wrapper why-icon-round">
+                  <img src="/why-abc-book.png" alt="Open ABC storybook for Child-Centric Learning" loading="lazy" />
+                </div>
+                <div className="why-card-title-group">
+                  <h3 className="feature-title">Child-Centric Learning</h3>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                </div>
               </div>
-              <h3 className="feature-title">Child-Centric Learning</h3>
               <p className="feature-desc">
-                Guided exploration at their own pace. Every child receives personalized attention, customized pacing, and warm encouragement according to their unique style.
+                Every child learns differently. We provide personalized attention and step-by-step support for meaningful and joyful learning.
               </p>
             </div>
 
-            <div className="why-feature-card reveal-fade-up delay-100">
-              <div className="feature-icon-wrapper">
-                <img src="/feature-icon-shield.png" alt="Shield with heart icon for Safe and Caring Environment" width="200" height="130" loading="lazy" />
+            <div className="why-feature-card why-feature-card--horizontal reveal-fade-up delay-100">
+              <div className="why-card-head">
+                <div className="feature-icon-wrapper why-icon-round">
+                  <img src="/why-shield.png" alt="Heart shield icon for Safe and Caring Environment" loading="lazy" />
+                </div>
+                <div className="why-card-title-group">
+                  <h3 className="feature-title">Safe & Caring Environment</h3>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                </div>
               </div>
-              <h3 className="feature-title">Safe & Caring Environment</h3>
               <p className="feature-desc">
-                A secure, friendly, and inclusive space. Certified safety protocols, emotionally intelligent educators, and a welcoming second-home atmosphere.
+                A warm, friendly, and encouraging space where children feel comfortable, valued, and motivated to learn.
               </p>
             </div>
 
-            <div className="why-feature-card reveal-fade-up delay-200">
-              <div className="feature-icon-wrapper">
-                <img src="/feature-icon-plant.png" alt="Growing plant in pot icon for Holistic Development" width="195" height="130" loading="lazy" />
+            <div className="why-feature-card why-feature-card--horizontal reveal-fade-up delay-200">
+              <div className="why-card-head">
+                <div className="feature-icon-wrapper why-icon-round">
+                  <img src="/why-reading-books.png" alt="Colorful books stack for Reading Confidence" loading="lazy" />
+                </div>
+                <div className="why-card-title-group">
+                  <h3 className="feature-title">Reading Confidence</h3>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                </div>
               </div>
-              <h3 className="feature-title">Holistic Development</h3>
               <p className="feature-desc">
-                Mind, body, creativity, and social skills nurtured together in balanced harmony. Preparing well-rounded children for both academic and personal life.
+                We help children become <mark className="text-highlight-pill">confident and fluent readers</mark> through systematic phonics instruction and plenty of reading practice.
               </p>
             </div>
 
-            <div className="why-feature-card reveal-fade-up delay-300">
-              <div className="feature-icon-wrapper">
-                <img src="/feature-icon-mountain.png" alt="Summit flag icon for Experienced Educators" width="185" height="118" loading="lazy" />
+            <div className="why-feature-card why-feature-card--horizontal reveal-fade-up delay-300">
+              <div className="why-card-head">
+                <div className="feature-icon-wrapper why-icon-round">
+                  <img src="/why-puzzle-pieces.png" alt="Puzzle pieces icon for Multi-Sensory Teaching Approach" loading="lazy" />
+                </div>
+                <div className="why-card-title-group">
+                  <h3 className="feature-title">Multi-Sensory Teaching Approach</h3>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                </div>
               </div>
-              <h3 className="feature-title">Experienced Educators</h3>
               <p className="feature-desc">
-                Supportive mentors for every learning step. Our educators hold specialized certifications in early childhood development and empathetic guidance.
+                Children learn through <mark className="text-highlight-pill">seeing, hearing, saying, doing, and writing.</mark> Through letter sounds, actions, hands-on activities, and writing practice, we build strong and lasting phonics and reading skills.
               </p>
             </div>
           </div>
@@ -933,114 +953,139 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
       </div>
 
       {/* ========================================================================
-           SECTION 06: OUR ACTIVITIES — THE EXPLORATION LAB
+           SECTION 06: OUR ACTIVITIES — THE EXPLORATION LAB & FUN LEARNING ZONE
            ======================================================================== */}
       <section className="section-wrapper activities-section" id="activities">
         <div className="container">
-          <div className="section-header reveal-fade-up">
-            <div className="section-eyebrow">
-              <span>🔭</span> Our Activities
-            </div>
-            <h2 className="section-title">The Exploration Lab</h2>
-            <p className="section-subtitle">
-              Hands-on activities that turn curiosity into real learning experiences. Learning happens everywhere — from messy paint studios to outdoor discovery trails.
-            </p>
-          </div>
-
-          <div className="exploration-lab-banner reveal-scale-up">
-            <div className="lab-banner-content">
-              <h3>Little Explorers, Endless Discoveries</h3>
-              <p>
-                Equipped with observation telescopes, interactive nature journals, and building workshops, our Exploration Lab invites children to hypothesize, build, and celebrate the world around them.
+          <div className="exploration-lab-showcase reveal-fade-up">
+            <div className="section-header" style={{ marginBottom: '36px' }}>
+              <div className="section-eyebrow">
+                <span>🔭</span> Our Activities
+              </div>
+              <h2 className="section-title">The Exploration Lab</h2>
+              <p className="section-subtitle">
+                A hands-on learning space where children explore, practice, and strengthen their phonics and reading skills through fun and meaningful experiences.
               </p>
-              <a href="#contact" className="btn btn-primary" style={{ width: 'fit-content' }}>
-                View Activity Schedule →
-              </a>
             </div>
 
-            <div className="lab-tent-visual">
-              <img
-                src="/exploration-tent.png"
-                alt="Cozy exploration tent with glowing lantern, colorful books, globe, telescope"
-                width="450"
-                height="170"
-                loading="lazy"
-              />
+            <div className="exploration-lab-banner reveal-scale-up">
+              <div className="lab-banner-content">
+                <h3>Little Explorers, Big Readers</h3>
+                <p>
+                  A space for curious minds to explore sounds, words, and stories through hands-on activities, interactive games, creative projects, and real-life learning experiences.
+                </p>
+                <a href="#fun-learning-zone" className="btn btn-primary" style={{ width: 'fit-content' }}>
+                  Explore Activities →
+                </a>
+              </div>
+
+              <div className="lab-tent-visual">
+                <img
+                  src="/lab-tent-readers.png"
+                  alt="Cozy exploration tent with glowing lantern, colorful books, open storybook, globe, and telescope"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+
+            <div className="lab-pillars-strip">
+              <div className="lab-pillar-item">
+                <div className="lab-pillar-icon">
+                  <img src="/lab-icon-phonics.png" alt="Phonics Activities" loading="lazy" />
+                </div>
+                <span className="lab-pillar-label">Phonics Activities</span>
+              </div>
+              <div className="lab-pillar-item">
+                <div className="lab-pillar-icon">
+                  <img src="/lab-icon-games.png" alt="Interactive Live Games" loading="lazy" />
+                </div>
+                <span className="lab-pillar-label">Interactive Live Games</span>
+              </div>
+              <div className="lab-pillar-item">
+                <div className="lab-pillar-icon">
+                  <img src="/lab-icon-story.png" alt="Story Reading" loading="lazy" />
+                </div>
+                <span className="lab-pillar-label">Story Reading</span>
+              </div>
+              <div className="lab-pillar-item">
+                <div className="lab-pillar-icon">
+                  <img src="/lab-icon-creative.png" alt="Creative Learning" loading="lazy" />
+                </div>
+                <span className="lab-pillar-label">Creative Learning</span>
+              </div>
             </div>
           </div>
 
-          <div className="activity-gallery-grid">
-            <div className="activity-photo-card reveal-fade-up">
-              <div className="activity-photo-wrapper">
-                <img src="/activity-creative-arts.png" alt="Young girl smiling while painting sunshine and flowers on an easel" width="228" height="190" loading="lazy" />
-                <span className="activity-badge">Art & Imagination</span>
-              </div>
-              <div className="activity-card-body">
-                <div>
-                  <h4>Creative Arts</h4>
-                  <p>Watercolors, tactile clay shaping, and open-ended collage that let self-expression flow freely without fear of mistakes.</p>
+          <div className="fun-learning-zone-block" id="fun-learning-zone">
+            <div className="section-header reveal-fade-up" style={{ marginBottom: '36px' }}>
+              <h2 className="section-title">The Fun Learning Zone</h2>
+              <p className="section-subtitle">
+                A hands-on space where children explore, practise, and strengthen their phonics and reading skills through fun and meaningful activities.
+              </p>
+            </div>
+
+            <div className="fun-zone-grid">
+              <div className="fun-zone-card reveal-fade-up">
+                <div className="fun-zone-img-wrap">
+                  <img src="/fun-phonics-cards.png" alt="Phonics flashcards for a apple, b ball, c cat with wooden cubes" loading="lazy" />
                 </div>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>Daily 10:00 AM – 11:30 AM</span>
+                <div className="fun-zone-body">
+                  <div className="fun-zone-heading">
+                    <img src="/fun-icon-speaker.png" alt="" className="fun-mini-icon" aria-hidden="true" />
+                    <h4>Phonics & Sound Activities</h4>
+                  </div>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                  <p>Letter sounds, blending, word-building, and action-based phonics activities.</p>
+                </div>
+              </div>
+
+              <div className="fun-zone-card reveal-fade-up delay-100">
+                <div className="fun-zone-img-wrap">
+                  <img src="/fun-phonics-game.png" alt="Laptop displaying interactive Phonics Game" loading="lazy" />
+                </div>
+                <div className="fun-zone-body">
+                  <div className="fun-zone-heading">
+                    <img src="/fun-icon-controller.png" alt="" className="fun-mini-icon" aria-hidden="true" />
+                    <h4>Interactive Learning Games</h4>
+                  </div>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                  <p>Fun live games, sound recognition challenges, and interactive reading activities.</p>
+                </div>
+              </div>
+
+              <div className="fun-zone-card reveal-fade-up delay-200">
+                <div className="fun-zone-img-wrap">
+                  <img src="/fun-story-book.png" alt="My Story Book with colorful stack of books" loading="lazy" />
+                </div>
+                <div className="fun-zone-body">
+                  <div className="fun-zone-heading">
+                    <img src="/fun-icon-openbook.png" alt="" className="fun-mini-icon" aria-hidden="true" />
+                    <h4>Story Reading & Practice</h4>
+                  </div>
+                  <span className="title-accent-bar" aria-hidden="true"></span>
+                  <p>Guided story reading, vocabulary practice, and activities that encourage children to become independent readers.</p>
+                </div>
               </div>
             </div>
 
-            <div className="activity-photo-card reveal-fade-up delay-100">
-              <div className="activity-photo-wrapper">
-                <img src="/activity-skill-building.png" alt="Young boy focused on stacking colorful wooden building blocks" width="222" height="190" loading="lazy" />
-                <span className="activity-badge">Tactile & Logic</span>
-              </div>
-              <div className="activity-card-body">
-                <div>
-                  <h4>Skill Building</h4>
-                  <p>Tactile wooden block architecture, balance puzzles, and spatial reasoning that build foundational problem-solving mastery.</p>
+            <div className="nurture-strip-box reveal-fade-up delay-300">
+              <div className="nurture-pill-header">What We Nurture</div>
+              <div className="nurture-items-grid">
+                <div className="nurture-item">
+                  <img src="/nurture-reading-confidence.png" alt="Reading Confidence" loading="lazy" />
+                  <span className="nurture-label">Reading Confidence</span>
                 </div>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>Daily 1:00 PM – 2:30 PM</span>
-              </div>
-            </div>
-
-            <div className="activity-photo-card reveal-fade-up delay-200">
-              <div className="activity-photo-wrapper">
-                <img src="/activity-outdoor-play.png" alt="Two young boys running and playing soccer together on a lush green lawn" width="242" height="190" loading="lazy" />
-                <span className="activity-badge">Movement & Nature</span>
-              </div>
-              <div className="activity-card-body">
-                <div>
-                  <h4>Outdoor Play</h4>
-                  <p>Meadow obstacle trails, team soccer, sensory garden walks, and fresh-air games that boost physical vigor and teamwork.</p>
+                <div className="nurture-item">
+                  <img src="/nurture-phonics-skills.png" alt="Phonics Skills" loading="lazy" />
+                  <span className="nurture-label">Phonics Skills</span>
                 </div>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--color-primary)' }}>Twice Daily Sessions</span>
-              </div>
-            </div>
-
-            {/* What We Nurture Checklist Card */}
-            <div className="activity-checklist-box reveal-fade-up delay-300">
-              <h4 className="checklist-title">
-                <span>📋</span> What We Nurture
-              </h4>
-              <div className="checklist-items-list">
-                <div className="checklist-item">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.8" fill="none">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Creative Arts</span>
+                <div className="nurture-item">
+                  <img src="/nurture-reading-fluency.png" alt="Reading Fluency" loading="lazy" />
+                  <span className="nurture-label">Reading Fluency</span>
                 </div>
-                <div className="checklist-item">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.8" fill="none">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Outdoor Play</span>
-                </div>
-                <div className="checklist-item">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.8" fill="none">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Skill Building</span>
-                </div>
-                <div className="checklist-item">
-                  <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2.8" fill="none">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                  <span>Group Learning</span>
+                <div className="nurture-item">
+                  <img src="/nurture-love-reading.png" alt="Love for Reading" loading="lazy" />
+                  <span className="nurture-label">Love for Reading</span>
                 </div>
               </div>
             </div>
@@ -1076,45 +1121,77 @@ export default function LittleFlowerSite({ onOpenAdmin }) {
         <div className="container">
           <div className="section-header reveal-fade-up">
             <div className="section-eyebrow">
-              <span>🧭</span> Our Approach
+              <span>🎯</span> Our Approach
             </div>
             <h2 className="section-title">More Than Learning. A Journey of Growing.</h2>
             <p className="section-subtitle">
-              A winding illustrated pathway that guides every child through four continuous stages of intellectual and personal confidence.
+              Every child learns through seeing, hearing, speaking, doing, and writing — growing into a confident reader through meaningful practice.
             </p>
           </div>
 
-          <div className="approach-steps-grid">
-            <div className="approach-step-card reveal-fade-up">
-              <div className="step-num-badge">01</div>
-              <h3 className="step-title">Discover</h3>
-              <p className="step-desc">
-                Children explore new ideas freely. Guided by wonder and spontaneous questioning, they discover that learning is an exciting journey of endless curiosity.
-              </p>
+          <div className="approach-journey-grid">
+            <div className="approach-journey-card journey-card--yellow reveal-fade-up">
+              <div className="journey-card-header">
+                <span className="journey-step-num">01</span>
+                <span className="journey-step-pill">See & Hear</span>
+              </div>
+              <div className="journey-card-content">
+                <div className="journey-visual">
+                  <img src="/approach-step-1.jpg" alt="Child listening and learning letter a sound" loading="lazy" />
+                </div>
+                <div className="journey-focus-box">
+                  <span className="journey-focus-badge">Focus:</span>
+                  <p>Letter recognition and letter sounds.</p>
+                </div>
+              </div>
             </div>
 
-            <div className="approach-step-card reveal-fade-up delay-100">
-              <div className="step-num-badge">02</div>
-              <h3 className="step-title">Experience</h3>
-              <p className="step-desc">
-                Children learn through tactile activities and real sensory experiences. They touch, test, experiment, and collaborate in supportive small group circles.
-              </p>
+            <div className="approach-journey-card journey-card--lavender reveal-fade-up delay-100">
+              <div className="journey-card-header">
+                <span className="journey-step-num">02</span>
+                <span className="journey-step-pill">Say & Do</span>
+              </div>
+              <div className="journey-card-content">
+                <div className="journey-visual">
+                  <img src="/approach-step-2.jpg" alt="Child saying letter sounds with actions" loading="lazy" />
+                </div>
+                <div className="journey-focus-box">
+                  <span className="journey-focus-badge">Focus:</span>
+                  <p>Say the sounds, use actions, and practise with multi-sensory activities.</p>
+                </div>
+              </div>
             </div>
 
-            <div className="approach-step-card reveal-fade-up delay-200">
-              <div className="step-num-badge">03</div>
-              <h3 className="step-title">Create</h3>
-              <p className="step-desc">
-                Children experiment and express themselves through creative projects, stories, block architecture, and art without rigid constraints.
-              </p>
+            <div className="approach-journey-card journey-card--mint reveal-fade-up delay-200">
+              <div className="journey-card-header">
+                <span className="journey-step-num">03</span>
+                <span className="journey-step-pill">Practise & Play</span>
+              </div>
+              <div className="journey-card-content">
+                <div className="journey-visual">
+                  <img src="/approach-step-3.jpg" alt="Child playing interactive phonics game on laptop" loading="lazy" />
+                </div>
+                <div className="journey-focus-box">
+                  <span className="journey-focus-badge">Focus:</span>
+                  <p>Blending, spelling, word building, and interactive live games.</p>
+                </div>
+              </div>
             </div>
 
-            <div className="approach-step-card reveal-fade-up delay-300">
-              <div className="step-num-badge">04</div>
-              <h3 className="step-title">Grow</h3>
-              <p className="step-desc">
-                Children build confidence, communication habits, and social empathy, blossoming into resilient thinkers who love school and welcome challenges.
-              </p>
+            <div className="approach-journey-card journey-card--pink reveal-fade-up delay-300">
+              <div className="journey-card-header">
+                <span className="journey-step-num">04</span>
+                <span className="journey-step-pill">Read & Grow</span>
+              </div>
+              <div className="journey-card-content">
+                <div className="journey-visual">
+                  <img src="/approach-step-4.jpg" alt="Child happily reading The Little Fox storybook" loading="lazy" />
+                </div>
+                <div className="journey-focus-box">
+                  <span className="journey-focus-badge">Focus:</span>
+                  <p>Story reading, reading fluency, vocabulary, and building reading confidence.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

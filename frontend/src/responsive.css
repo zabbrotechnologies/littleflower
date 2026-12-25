@@ -109,6 +109,28 @@
     gap: 20px;
   }
 
+  .why-us-grid--two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fun-zone-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-pillars-strip,
+  .nurture-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .nurture-item:not(:last-child)::after {
+    display: none;
+  }
+
+  .approach-journey-grid {
+    grid-template-columns: 1fr;
+  }
+
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 36px;
@@ -206,6 +228,42 @@
     grid-template-columns: 1fr;
     max-width: 400px;
     margin: 0 auto;
+  }
+
+  .why-us-grid--two-col,
+  .fun-zone-grid,
+  .lab-pillars-strip,
+  .nurture-items-grid,
+  .approach-journey-grid {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+
+  .why-card-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .why-feature-card--horizontal {
+    padding: 26px 22px;
+  }
+
+  .exploration-lab-showcase {
+    padding: 28px 18px 28px;
+  }
+
+  .exploration-lab-showcase .exploration-lab-banner {
+    padding: 24px 20px;
+  }
+
+  .journey-card-content {
+    grid-template-columns: 1fr;
+  }
+
+  .nurture-pill-header {
+    font-size: 1.1rem;
+    padding: 8px 24px;
   }
 
   .testimonial-slide {
